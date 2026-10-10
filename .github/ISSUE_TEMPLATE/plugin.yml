@@ -1,0 +1,30 @@
+name: Plugin request or proposal
+description: Propose a new ingress, filter, transform or egress module.
+labels: [plugin]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Module type
+      options: [ingress, filter, transform, egress]
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Use case
+      description: What device, protocol or service is this for, and why is it useful at the edge?
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Proposed config
+      description: What the module's JSON config would look like.
+      render: json
+  - type: checkboxes
+    id: contrib
+    attributes:
+      label: Contribution
+      options:
+        - label: I am willing to implement this myself (with tests and DCO sign-off)

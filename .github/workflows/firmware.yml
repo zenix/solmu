@@ -1,0 +1,54 @@
+name: firmware
+
+on:
+  push:
+    branches: [main]
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  pull_request:
+    paths: ["firmware/**", ".github/workflows/firmware.yml"]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: build (${{ matrix.profile }})
+    runs-on: ubuntu-24.04
+    container: espressif/idf:v5.5.3
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [default, devkit]
+    defaults:
+      run:
+        shell: bash
+        working-directory: firmware
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          . "$IDF_PATH/export.sh"
+          if [ "$PROFILE" = default ]; then
+            BUILD_DIR=build
+            idf.py set-target esp32c6
+            idf.py build
+          else
+            BUILD_DIR="build-$PROFILE"
+            export SOLMU_PROFILE="$PROFILE"
+            idf.py -B "$BUILD_DIR" -D SDKCONFIG="$BUILD_DIR/sdkconfig" set-target esp32c6
+            idf.py -B "$BUILD_DIR" -D SDKCONFIG="$BUILD_DIR/sdkconfig" build
+          fi
+          # Collect flashable artifacts with their flash_args
+          mkdir -p "../dist/$PROFILE"
+          cd "$BUILD_DIR"
+          cp flash_args bootloader/bootloader.bin partition_table/partition-table.bin \
+             ota_data_initial.bin iot_edge_gateway.bin "../../dist/$PROFILE/"
+          sed -i 's#bootloader/##; s#partition_table/##' "../../dist/$PROFILE/flash_args"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.profile }}
+          path: dist/${{ matrix.profile }}/
+          if-no-files-found: error

@@ -58,3 +58,9 @@ tests/system/scripts/out/
 
 # OTA signing private key (ECDSA P-256)
 .ota_sign_privkey
+
+# Test keys for system/e2e tests (generate locally, never commit)
+tests/system/.config_hmac_key
+tests/system/.psk_key
+tests/system/.wifi_prov_key
+tests/system/.wifi_credentials
