@@ -47,15 +47,17 @@ fix for a later revision.
 - **Workaround:** none needed.
 - **Planned fix:** correct them in the next revision.
 
-## E4: TP1 / VBUS via not connected in the 2026-04-07 Gerbers *(confirm)*
+## E4: TP1 / VBUS via not connected on built boards
 
-- **Problem:** in the PCB revision used for the 2026-04-07 Gerbers, a VBUS
-  via and test point TP1 are not connected to the VBUS net (KiCad DRC:
-  2 unconnected items, 1 dangling via, 2 dangling tracks).
-- **Symptom:** TP1 does not show VBUS. *(Confirm whether this affects anything
-  else on boards built from these Gerbers.)*
-- **Workaround:** none needed if only the test point is affected.
-- **Planned fix:** already fixed in the `.kicad_pcb` (2026-04-19). Regenerate
-  the Gerbers before ordering.
+- **Problem:** on the rev A boards (ordered with the 2026-04-07 Gerbers), a
+  VBUS via and test point TP1 are not connected to the VBUS net. KiCad DRC on
+  that revision reports 2 unconnected items, 1 dangling via and 2 dangling
+  tracks.
+- **Symptom:** TP1 does not show VBUS. The boards otherwise power, charge and
+  run the firmware normally.
+- **Workaround:** measure VBUS elsewhere, for example at the USB-C connector or
+  at FB1.
+- **Planned fix:** the connection is already added in `esp32c6-iot-sensor.kicad_pcb`
+  (2026-04-19). It is not yet fabricated or tested.
 
 <!-- Add further entries (E5, …) for any bodge wires, value changes or DNP parts. -->

@@ -46,7 +46,7 @@ USB-C (J3) ─► FB1 ─► VBUS ─► BQ25185 ─┬─ SYS ─► VSYS ─�
 |---|---|
 | `esp32c6-iot-sensor.kicad_pro`, `.kicad_sch`, `.kicad_pcb` | KiCad 9 project, schematic and PCB |
 | `fp-lib-table`, `sym-lib-table`, `esp32c6_iot_custom.kicad_sym` | Library tables and the project symbol library |
-| `gerbers/` | Gerber and drill files, plus `gerbers.zip`, exported 2026-04-07 (see below) |
+| `gerbers/` | Gerber and drill files, plus `gerbers.zip`: the exact set the rev A boards were ordered from on 2026-04-07 |
 | `jlcpcb_bom.csv`, `jlcpcb_cpl.csv` | JLCPCB assembly BOM (with LCSC part numbers) and placement file |
 | `jlcpcb_rotations.json` | KiCad-to-JLCPCB rotation offsets (see below) |
 | `esp32c6-iot-sensor.step` | 3D model of the assembled board |
@@ -56,11 +56,17 @@ The KiCad files are published exactly as they were used to design the board.
 
 ### Gerbers vs. PCB file
 
-The Gerbers in `gerbers/` were exported on **2026-04-07**. The `.kicad_pcb`
-contains one later change, made 2026-04-17 to 04-19: a short VBUS segment on
-In2.Cu now connects a VBUS via and test point TP1. In the 04-07 version,
-DRC reports these as unconnected. Regenerate the Gerbers from the PCB file if
-you want that fix.
+The Gerbers in `gerbers/` are **as built**. The rev A boards were ordered from
+JLCPCB with exactly these files on 2026-04-07.
+
+The `.kicad_pcb` has one later change that has **not been fabricated or
+tested**. It was made 2026-04-17 to 04-19 and adds a short VBUS segment on
+In2.Cu, which connects a VBUS via and test point TP1 that are unconnected on
+the built boards (erratum [E4](rev-a/ERRATA.md#e4-tp1--vbus-via-not-connected-on-built-boards)).
+
+- To reproduce a rev A board exactly, order from `gerbers/`.
+- To include the fix, regenerate the Gerbers from the PCB file. Treat the
+  result as untested.
 
 ### DRC notes
 
@@ -113,8 +119,8 @@ Get them from the manufacturers:
 
 ## Ordering from JLCPCB
 
-1. Upload `rev-a/gerbers/gerbers.zip`. Choose 4 layers, the JLCPCB standard
-   stackup, 1.6 mm.
+1. Upload `rev-a/gerbers/gerbers.zip` (as built). Choose 4 layers, the
+   JLCPCB standard stackup, 1.6 mm.
 2. Enable SMT assembly on the top side (Economic), and upload
    `jlcpcb_bom.csv` and `jlcpcb_cpl.csv`.
 3. **Check every part in JLCPCB's placement preview.** The CPL Y axis is
