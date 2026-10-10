@@ -11,8 +11,8 @@ import { Toaster } from '@/components/ui/toaster'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'IoT Gateway Configurator',
-  description: 'ESP32 Edge Gateway Configuration UI',
+  title: 'SOLMU Portal',
+  description: 'SOLMU gateway configuration portal',
 }
 
 export default function RootLayout({

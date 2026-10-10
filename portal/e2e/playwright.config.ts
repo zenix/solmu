@@ -24,6 +24,12 @@ export default defineConfig({
   },
   use: {
     baseURL: FRONTEND_URL,
+    // WebCrypto (crypto.subtle, used by the Crypto Tools page) only exists in
+    // secure contexts. When the UI is reached over plain HTTP on a non-localhost
+    // name (e.g. http://frontend:3000 inside Docker), treat it as secure.
+    launchOptions: /^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(FRONTEND_URL)
+      ? {}
+      : { args: [`--unsafely-treat-insecure-origin-as-secure=${new URL(FRONTEND_URL).origin}`] },
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',

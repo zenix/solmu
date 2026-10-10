@@ -77,7 +77,7 @@ export function Sidebar() {
         </div>
         <div className="flex flex-col">
           <span className="text-sm font-semibold leading-tight text-sidebar-foreground">
-            IoT Gateway
+            SOLMU
           </span>
           <span className="text-[10px] text-sidebar-foreground/50 uppercase tracking-wider">
             Configurator

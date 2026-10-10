@@ -27,8 +27,8 @@ test.describe('Smoke: Health Checks', () => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')
 
-    // Dashboard should have the IoT Gateway title
-    await expect(page.locator('text=IoT Gateway')).toBeVisible()
+    // Dashboard should have the SOLMU title
+    await expect(page.locator('aside').getByText('SOLMU', { exact: true })).toBeVisible()
   })
 
   test('sidebar navigation renders all items', async ({ page }) => {
@@ -39,9 +39,10 @@ test.describe('Smoke: Health Checks', () => {
     await expect(nav.locator('a', { hasText: 'Dashboard' })).toBeVisible()
     await expect(nav.locator('a', { hasText: 'Configurations' })).toBeVisible()
     await expect(nav.locator('a', { hasText: 'Pipelines' })).toBeVisible()
-    await expect(nav.getByRole('link', { name: 'Devices', exact: true })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Sensors', exact: true })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Gateways', exact: true })).toBeVisible()
     await expect(nav.locator('a', { hasText: 'Deploy' })).toBeVisible()
-    await expect(nav.locator('a', { hasText: 'Tools' })).toBeVisible()
+    await expect(nav.getByRole('link', { name: 'Crypto Tools', exact: true })).toBeVisible()
     await expect(nav.locator('a', { hasText: 'Settings' })).toBeVisible()
   })
 

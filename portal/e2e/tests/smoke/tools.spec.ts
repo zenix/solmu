@@ -42,11 +42,11 @@ test.describe('Smoke: Crypto Tools', () => {
     await expect(tabList.getByRole('tab', { name: 'SHA-256' })).toBeVisible()
   })
 
-  test('sidebar has Tools link and navigates to /tools', async ({ page }) => {
+  test('sidebar has Crypto Tools link and navigates to /tools', async ({ page }) => {
     await page.goto('/')
     await page.waitForLoadState('networkidle')
 
-    const toolsLink = page.locator('aside nav').getByRole('link', { name: 'Tools', exact: true })
+    const toolsLink = page.locator('aside nav').getByRole('link', { name: 'Crypto Tools', exact: true })
     await expect(toolsLink).toBeVisible()
     await toolsLink.click()
     await expect(page).toHaveURL(/\/tools/)
