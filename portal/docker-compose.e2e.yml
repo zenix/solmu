@@ -84,10 +84,10 @@ services:
       PSK_KEY_FILE:       /keys/.psk_key
       WIFI_PROV_KEY_FILE: /keys/.wifi_prov_key
     volumes:
-      - ../iotesp32/tests/system/configs:/st-configs:ro
-      - ../iotesp32/tests/system/.config_hmac_key:/keys/.config_hmac_key:ro
-      - ../iotesp32/tests/system/.psk_key:/keys/.psk_key:ro
-      - ../iotesp32/tests/system/.wifi_prov_key:/keys/.wifi_prov_key:ro
+      - ../firmware/tests/system/configs:/st-configs:ro
+      - ../firmware/tests/system/.config_hmac_key:/keys/.config_hmac_key:ro
+      - ../firmware/tests/system/.psk_key:/keys/.psk_key:ro
+      - ../firmware/tests/system/.wifi_prov_key:/keys/.wifi_prov_key:ro
       - ./e2e/test-results:/e2e/test-results
       - ./e2e/playwright-report:/e2e/playwright-report
     networks:
@@ -125,10 +125,10 @@ services:
       WIFI_PROV_KEY_FILE: /keys/.wifi_prov_key
       BLE_AVAILABLE:      ${BLE_AVAILABLE:-false}
     volumes:
-      - ../iotesp32/tests/system/configs:/st-configs:ro
-      - ../iotesp32/tests/system/.config_hmac_key:/keys/.config_hmac_key:ro
-      - ../iotesp32/tests/system/.psk_key:/keys/.psk_key:ro
-      - ../iotesp32/tests/system/.wifi_prov_key:/keys/.wifi_prov_key:ro
+      - ../firmware/tests/system/configs:/st-configs:ro
+      - ../firmware/tests/system/.config_hmac_key:/keys/.config_hmac_key:ro
+      - ../firmware/tests/system/.psk_key:/keys/.psk_key:ro
+      - ../firmware/tests/system/.wifi_prov_key:/keys/.wifi_prov_key:ro
       - ./e2e/test-results:/e2e/test-results
       - ./e2e/playwright-report:/e2e/playwright-report
     command: ["npx", "playwright", "test"]

@@ -7,7 +7,7 @@ import fs from 'fs'
 import path from 'path'
 import type { ConfigDocument } from './api-client'
 
-const DEFAULT_ST_DIR = path.resolve(__dirname, '../../../iotesp32/tests/system/configs')
+const DEFAULT_ST_DIR = path.resolve(__dirname, '../../../firmware/tests/system/configs')
 
 export interface STConfig {
   /** e.g. "ST001" */
@@ -86,7 +86,7 @@ export function loadAllSTConfigs(): STConfig[] {
 export function readHmacKey(): string {
   const keyPath = process.env.HMAC_KEY_FILE
     ? path.resolve(process.env.HMAC_KEY_FILE)
-    : path.resolve(__dirname, '../../../iotesp32/tests/system/.config_hmac_key')
+    : path.resolve(__dirname, '../../../firmware/tests/system/.config_hmac_key')
   return fs.readFileSync(keyPath, 'utf-8').replace(/\s+/g, '').toLowerCase()
 }
 
@@ -96,7 +96,7 @@ export function readHmacKey(): string {
 export function readPskKey(): string {
   const keyPath = process.env.PSK_KEY_FILE
     ? path.resolve(process.env.PSK_KEY_FILE)
-    : path.resolve(__dirname, '../../../iotesp32/tests/system/.psk_key')
+    : path.resolve(__dirname, '../../../firmware/tests/system/.psk_key')
   return fs.readFileSync(keyPath, 'utf-8').replace(/\s+/g, '').toLowerCase()
 }
 
@@ -106,7 +106,7 @@ export function readPskKey(): string {
 export function readWifiProvKey(): string {
   const keyPath = process.env.WIFI_PROV_KEY_FILE
     ? path.resolve(process.env.WIFI_PROV_KEY_FILE)
-    : path.resolve(__dirname, '../../../iotesp32/tests/system/.wifi_prov_key')
+    : path.resolve(__dirname, '../../../firmware/tests/system/.wifi_prov_key')
   return fs.readFileSync(keyPath, 'utf-8').replace(/\s+/g, '').toLowerCase()
 }
 
@@ -116,6 +116,6 @@ export function readWifiProvKey(): string {
 export function hasWifiProvKey(): boolean {
   const keyPath = process.env.WIFI_PROV_KEY_FILE
     ? path.resolve(process.env.WIFI_PROV_KEY_FILE)
-    : path.resolve(__dirname, '../../../iotesp32/tests/system/.wifi_prov_key')
+    : path.resolve(__dirname, '../../../firmware/tests/system/.wifi_prov_key')
   return fs.existsSync(keyPath)
 }

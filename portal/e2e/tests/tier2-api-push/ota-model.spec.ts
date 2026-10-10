@@ -32,7 +32,7 @@ test.describe('Tier 2: Model OTA @ota', () => {
   })
 
   function createTempModel(name: string): string {
-    const testModelsDir = path.resolve(__dirname, '../../../../iotesp32/tests/system/models')
+    const testModelsDir = path.resolve(__dirname, '../../../../firmware/tests/system/models')
     if (fs.existsSync(testModelsDir)) {
       const models = fs.readdirSync(testModelsDir).filter((f) => f.endsWith('.tflite'))
       if (models.length > 0) {

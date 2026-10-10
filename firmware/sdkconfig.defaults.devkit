@@ -1,0 +1,12 @@
+# SOLMU build profile: stock ESP32-C6 DevKit (e.g. ESP32-C6-DevKitC-1), no
+# ATECC608B secure element. Select with ./build.sh --devkit.
+#
+# INSECURE, DEVELOPMENT ONLY. Without the secure element, credentials are
+# encrypted with a fixed all-zero key (anyone with the firmware can decrypt
+# them), and config/model OTA signature checks cannot run. Use this profile to
+# try the gateway, never for a deployment. See docs/security-model.md.
+
+CONFIG_CRYPTO_STORE_DEV_MODE_FALLBACK=y
+
+# Show boot and pipeline logs on the serial console while evaluating.
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y

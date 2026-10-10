@@ -312,7 +312,7 @@ config__n,data,u8,1
 ENDCSV
 
   # Append WiFi credentials if available
-  local wifi_cred="$REPO_ROOT/iotesp32/tests/system/.wifi_credentials"
+  local wifi_cred="$REPO_ROOT/firmware/tests/system/.wifi_credentials"
   if [[ -f "$wifi_cred" ]]; then
     local wifi_ssid="" wifi_pass=""
     while IFS='=' read -r wkey wval; do
@@ -328,7 +328,7 @@ ENDCSV
       echo "password,data,string,${wifi_pass}" >> "$csv_file"
       echo "locked,data,u8,0" >> "$csv_file"
 
-      local wifi_key_file="$REPO_ROOT/iotesp32/tests/system/.wifi_prov_key"
+      local wifi_key_file="$REPO_ROOT/firmware/tests/system/.wifi_prov_key"
       if [[ -f "$wifi_key_file" ]]; then
         local nonce_hex hmac_hex nonce_b64 hmac_b64
         nonce_hex=$(python3 -c "import os; print(os.urandom(32).hex())")

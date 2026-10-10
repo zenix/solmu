@@ -7,9 +7,9 @@ datasources:
     url: http://influxdb:8086
     jsonData:
       version: Flux
-      organization: iotgw
-      defaultBucket: iotgw
+      organization: $INFLUXDB_ORG
+      defaultBucket: $INFLUXDB_BUCKET
     secureJsonData:
-      token: iotgw-dev-token
+      token: $INFLUXDB_TOKEN
     isDefault: true
     editable: true

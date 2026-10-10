@@ -1,29 +1,35 @@
+# Development stack: InfluxDB for gateway data, Grafana for dashboards.
+# Credentials come from .env (copy .env.example). Not for production use.
 services:
   influxdb:
     image: influxdb:2.7-alpine
-    container_name: iotgw-influxdb
+    container_name: solmu-influxdb
+    # Reachable from the LAN so a gateway can write to it (InfluxDB egress).
     ports:
-      - "0.0.0.0:8086:8086"
+      - "${INFLUXDB_BIND_ADDRESS:-0.0.0.0}:8086:8086"
     environment:
       DOCKER_INFLUXDB_INIT_MODE: setup
-      DOCKER_INFLUXDB_INIT_USERNAME: admin
-      DOCKER_INFLUXDB_INIT_PASSWORD: adminpass123
-      DOCKER_INFLUXDB_INIT_ORG: iotgw
-      DOCKER_INFLUXDB_INIT_BUCKET: iotgw
-      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: iotgw-dev-token
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_ADMIN_USER:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_ADMIN_PASSWORD:?Set INFLUXDB_ADMIN_PASSWORD in .env}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-solmu}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-solmu}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:?Set INFLUXDB_TOKEN in .env}
     volumes:
       - influxdb-data:/var/lib/influxdb2
       - influxdb-config:/etc/influxdb2
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana:latest
-    container_name: iotgw-grafana
+    image: grafana/grafana:11.6.0
+    container_name: solmu-grafana
     ports:
-      - "0.0.0.0:3001:3000"
+      - "127.0.0.1:3001:3000"
     environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Set GRAFANA_ADMIN_PASSWORD in .env}
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-solmu}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-solmu}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN}
     volumes:
       - grafana-data:/var/lib/grafana
       - ./provisioning:/etc/grafana/provisioning

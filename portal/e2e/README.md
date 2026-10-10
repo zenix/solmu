@@ -13,8 +13,8 @@ MQTT for device verification.
 - **Mosquitto** — installed on the host (`apt install mosquitto`)
 - **ESP32 device** — flashed with system test firmware, connected via USB, on same WiFi as host
   (only required for Tier 1 and Tier 2 tests; smoke tests run without a device)
-- **HMAC key file** — `iotesp32/tests/system/.config_hmac_key` must exist
-- **PSK key file** — `iotesp32/tests/system/.psk_key` must exist
+- **HMAC key file** — `firmware/tests/system/.config_hmac_key` must exist
+- **PSK key file** — `firmware/tests/system/.psk_key` must exist
 
 ## Quick Start
 
@@ -49,9 +49,9 @@ Copy `.env.example` to `.env` and configure:
 | `HOST_IP` | `192.168.1.100` | Host LAN IP for mock HTTP/TCP servers (must be reachable by the ESP32) |
 | `FRONTEND_URL` | `http://localhost:3000` | Config-UI frontend URL |
 | `BACKEND_URL` | `http://localhost:8000` | Config-UI backend API URL |
-| `ST_CONFIGS_DIR` | `../../iotesp32/tests/system/configs` | Path to ST*.json config files |
-| `HMAC_KEY_FILE` | `../../iotesp32/tests/system/.config_hmac_key` | HMAC key for OTA signing |
-| `PSK_KEY_FILE` | `../../iotesp32/tests/system/.psk_key` | PSK key for auth tests |
+| `ST_CONFIGS_DIR` | `../../firmware/tests/system/configs` | Path to ST*.json config files |
+| `HMAC_KEY_FILE` | `../../firmware/tests/system/.config_hmac_key` | HMAC key for OTA signing |
+| `PSK_KEY_FILE` | `../../firmware/tests/system/.psk_key` | PSK key for auth tests |
 | `DEVICE_ACK_TIMEOUT` | `30000` | Timeout (ms) waiting for device config/ack |
 | `MESSAGE_TIMEOUT` | `15000` | Timeout (ms) waiting for MQTT messages |
 | `BLE_AVAILABLE` | `false` | Set `true` if a Ruuvi tag or BLE beacon is in range |
@@ -300,7 +300,7 @@ mosquitto -p 1883 -v
 
 - Verify the device is on the same WiFi network as the host
 - Check that `HOST_IP` in `.env` is set to your LAN IP (not `127.0.0.1`)
-- Confirm system test firmware is flashed: `cd iotesp32 && idf.py flash`
+- Confirm system test firmware is flashed: `cd firmware && idf.py flash`
 - Check device serial output: `idf.py monitor`
 
 ### Tests timing out

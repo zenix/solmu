@@ -1,5 +1,6 @@
-# ESP-IDF build output
+# ESP-IDF build output (build-<profile>/ from ./build.sh --profile)
 build/
+build-*/
 sdkconfig
 __pycache__/
 sdkconfig.old
@@ -7,7 +8,6 @@ sdkconfig.defaults.local
 
 # ESP-IDF managed components
 managed_components/
-dependencies.lock
 
 # Python virtual environments (ESP-IDF toolchain)
 .venv/
@@ -28,6 +28,10 @@ dependencies.lock
 .wifi_nvs_tmp/
 .load_results/
 test_reports/
+
+# Logs and caches
+*.log
+.cache/
 
 # OS
 .DS_Store

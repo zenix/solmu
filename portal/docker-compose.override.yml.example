@@ -1,0 +1,8 @@
+# Copy to docker-compose.override.yml to give the backend access to USB serial
+# devices (needed for serial provisioning of a gateway from the portal).
+# Mounting /dev gives the container broad device access; enable it only on a
+# development machine.
+services:
+  backend:
+    volumes:
+      - /dev:/dev

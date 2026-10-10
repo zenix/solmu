@@ -257,7 +257,7 @@ export interface MtconnectMockConfig {
 
 /**
  * Mock MTConnect Agent serving XML on /current and /sample.
- * Parallels iotesp32/tests/system/mtconnect_mock_agent.py.
+ * Parallels firmware/tests/system/mtconnect_mock_agent.py.
  */
 export class MtconnectMockAgent {
   private server: HttpServer | null = null

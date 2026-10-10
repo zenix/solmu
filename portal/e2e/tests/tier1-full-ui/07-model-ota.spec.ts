@@ -50,7 +50,7 @@ test.describe('ST023: Model OTA via Full UI @ota', () => {
     await deploy.waitForPushStatus('sent')
 
     // 3. Upload model via UI
-    const testModelsDir = path.resolve(__dirname, '../../../iotesp32/tests/system/models')
+    const testModelsDir = path.resolve(__dirname, '../../../firmware/tests/system/models')
     let modelPath: string
 
     if (fs.existsSync(testModelsDir)) {

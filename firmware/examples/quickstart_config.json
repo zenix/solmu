@@ -1,0 +1,40 @@
+{
+  "devices": [
+    {
+      "id": "temp_01",
+      "label": "Temperature sensor 1",
+      "tags": { "unit": "celsius", "zone": "lab" }
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "quickstart",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://BROKER_HOST:1883",
+          "topic": "solmu/quickstart/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "range_check",
+          "config": { "field": "value", "min": -40, "max": 125 }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://BROKER_HOST:1883",
+            "topic": "solmu/quickstart/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

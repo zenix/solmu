@@ -192,7 +192,7 @@ static void oled_status(const char *status)
 {
     if (!s_oled_ok) return;
     oled_display_clear();
-    oled_display_draw_string(0, 0, "IoT Edge Gateway");
+    oled_display_draw_string(0, 0, "SOLMU Gateway");
     oled_display_draw_string(2, 0, status);
     oled_display_update();
 }
@@ -407,7 +407,7 @@ void app_main(void)
     if (s_oled_ok) {
         char line[22];
         oled_display_clear();
-        oled_display_draw_string(0, 0, "IoT Edge Gateway");
+        oled_display_draw_string(0, 0, "SOLMU Gateway");
         oled_display_draw_string(2, 0, "Status: Ready");
         snprintf(line, sizeof(line), "Pipes:  %d", pipeline_router_count());
         oled_display_draw_string(4, 0, line);
