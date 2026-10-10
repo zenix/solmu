@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import type { ConfigDocument, Pipeline, DeviceEntry, PipelineMapping, AuthProfile } from './types'
 
 // Firmware limits

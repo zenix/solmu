@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST060 — http_listen(device_auth=true) Basic auth: userpass method → 200
 #
 # Sends a POST with Authorization: Basic base64(sensor_up:up_secret_60).

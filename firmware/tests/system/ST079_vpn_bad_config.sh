@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST079 — VPN bad config: wireguard section with missing private_key
 #
 # Boots with a wireguard section that is missing the required "private_key"

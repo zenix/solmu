@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Initial schema – configs, push_events, app_settings tables plus views.
 
 Revision ID: 0001

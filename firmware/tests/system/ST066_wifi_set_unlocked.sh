@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST066 — WiFi set on UNLOCKED device: store credentials, verify lock + reboot
 #
 # Tests the full wifi set flow on an unlocked (factory) device:

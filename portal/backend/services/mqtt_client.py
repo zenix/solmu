@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """
 MQTT bridge service using paho-mqtt >= 2.0.
 

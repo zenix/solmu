@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # run_all.sh — iterates every ST0XX test script and collects pass/fail/skip counts.
 # Called by run_system_tests.sh; can also be run directly after exporting RUN_MODE.
 #

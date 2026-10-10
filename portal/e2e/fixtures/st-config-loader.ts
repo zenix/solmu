@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Reads ST*.json config files from the system test directory
  * and provides them as typed objects for the config-mapper.

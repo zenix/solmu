@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST033 — tcp_listen(device_auth=true): HMAC-signed auth frame + data → egress
 #
 # Production-like auth: PSK never travels on the wire.

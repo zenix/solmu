@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # generate_ota_key.sh — Generate an ECDSA P-256 private key for OTA signing,
 # and extract the uncompressed 64-byte public key (X and Y coordinates)
 # to flash into ATECC608B Slot 10.

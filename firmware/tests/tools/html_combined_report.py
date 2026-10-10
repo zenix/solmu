@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Combined HTML dashboard for IoT Gateway test suites.
 
 Generates a single index.html that shows aggregate results across system,

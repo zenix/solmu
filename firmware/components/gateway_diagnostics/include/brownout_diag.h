@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #pragma once
 
 /* Call very early in app_main — before the first esp_log.

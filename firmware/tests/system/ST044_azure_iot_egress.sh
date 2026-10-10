@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST044 — mqtt_sub → azure_iot egress (SAS token auth via ATECC slot 1)
 #
 # Publishes {"value":44} on the MQTT ingress; the device forwards it via

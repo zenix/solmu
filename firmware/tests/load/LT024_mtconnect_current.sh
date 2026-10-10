@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT024 — mtconnect(mode=current, 500ms) → mqtt_pub (sustained polling)
 # The device polls a mock MTConnect agent at 2 Hz in /current mode.
 # Host measures items served by the mock vs items received on MQTT egress.

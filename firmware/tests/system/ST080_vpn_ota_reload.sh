@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST080 — VPN OTA reload: push config with wireguard section via config OTA
 #
 # Boots with no wireguard section (VPN disabled), then pushes a config OTA

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST062 — Config OTA authentication rejection
 #
 # Requires .config_hmac_key (hex-encoded ATECC slot 1 key) in tests/system/.

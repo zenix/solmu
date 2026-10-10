@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Parse Unity test output from ESP-IDF serial log and write results.json.
 
 Extracts per-test PASS/FAIL/IGNORE results from Unity output format:

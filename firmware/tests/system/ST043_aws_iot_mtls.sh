@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST043 — mqtt_sub → aws_iot egress with mTLS (ATECC opaque signing)
 #
 # Publishes {"value":43} on the MQTT ingress; the device forwards it via

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT006 — mqtt_sub → deduplicate → mqtt_pub
 # SHA-256 hash per message. Unique payloads (seq in each) so no dedup drops.
 # Measures software crypto overhead of truncated SHA-256 per message.

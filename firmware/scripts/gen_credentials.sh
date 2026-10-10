@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # gen_credentials.sh — Generate random device credentials for IoT gateway auth.
 #
 # Usage:

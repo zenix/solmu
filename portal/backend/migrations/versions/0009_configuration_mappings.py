@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Replace device_ids/pipeline_ids with mappings JSONB on named_configurations.
 
 Data migration: converts existing device_ids + pipeline_ids into the new

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # run_firmware.sh — build, flash, and monitor the base IoT Edge Gateway firmware.
 #
 # Usage:

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 6: Verify all crypto operations work on the provisioned chip.
  * This is READ-ONLY (no writes, no locks). Safe to run multiple times. */
 #include <stdio.h>

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Node.js REST client mirroring frontend/lib/api.ts.
  * Runs outside the browser — uses native fetch (Node 18+).

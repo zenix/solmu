@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # provision.sh — Build, flash, and monitor the ATECC608B provisioning firmware.
 #
 # Usage:

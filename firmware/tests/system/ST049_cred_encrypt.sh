@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST049 — Credential encryption: $encrypt: tokens are stored as $enc:v1: in NVS
 #         and decrypted correctly at runtime.
 #

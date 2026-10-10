@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Smoke tests — Tools (Crypto Tools) page.
  * Verifies: page loads, tabs work, client-side HMAC/SHA-256 calculations are correct.

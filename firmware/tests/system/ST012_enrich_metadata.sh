@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST012 — mqtt_sub → enrich_metadata(timestamp=true, topic=true) → mqtt_pub
 # Input:  {"value":1}
 # Output: {"value":1,"timestamp_ms":<n>,"topic":"gw/st012/in"}

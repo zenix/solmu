@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT013 — Max stage depth with ATECC608B crypto (6 stages):
 #   mqtt_sub → deduplicate → range_check → unit_convert → enrich_metadata
 #            → json_map → sign_payload → mqtt_pub

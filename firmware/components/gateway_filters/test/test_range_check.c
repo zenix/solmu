@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* range_check filter tests. Setup: msg_pool_init(), gateway_filters_register_modules(), init stage. Teardown: stop stage. */
 #include "unity.h"
 #include "message.h"

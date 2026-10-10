@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST008 — mqtt_sub(device_auth=true) → device_filter(whitelist=[dev_allowed]) → mqtt_pub
 # Two registered devices; only the whitelisted one reaches egress.
 #   gw/st008/dev/dev_allowed  → passes device_filter

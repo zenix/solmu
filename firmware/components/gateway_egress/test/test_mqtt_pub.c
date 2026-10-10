@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_mqtt_pub.c -- Unit tests for the mqtt_pub egress module.
  *
  * Tests cover:

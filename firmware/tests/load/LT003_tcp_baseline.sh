@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT003 — tcp_listen → tcp_send (raw TCP baseline)
 # Flash-mode only: requires host→device and device→host TCP connections.
 # Measures raw TCP throughput without protocol overhead.

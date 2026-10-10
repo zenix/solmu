@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 5: Lock the ATECC608B data zone.
  * WARNING: This is PERMANENT and IRREVERSIBLE.
  * After this, HMAC keys in slots 1,4,5 can NEVER be changed.

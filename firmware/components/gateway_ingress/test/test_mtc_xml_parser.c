@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_mtc_xml_parser.c — Unit tests for the MTConnect XML parser.
  *
  * Tests cover:

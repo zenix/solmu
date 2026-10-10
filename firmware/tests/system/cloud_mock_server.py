@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """HTTPS mock server for cloud egress system tests.
 
 Simulates AWS IoT Core, Azure IoT Hub, and GCP (STS + IAM + Cloud Run)

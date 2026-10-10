@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* sign_payload transform tests.
  *
  * In the test environment, security_mgr_is_available() returns false

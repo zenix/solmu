@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST006 — mqtt_sub(gw/st006/src/+) → topic_match(pattern=gw/st006/src/pass) → mqtt_pub
 # Publishes to two sub-topics: one matching the pattern (passes) and one not
 # matching (blocked, DLQ count = 1).

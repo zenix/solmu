@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_http_auth.c — Unit and integration tests for the http_listen
  * ingress module with the new http_auth_helper credential verification.
  *

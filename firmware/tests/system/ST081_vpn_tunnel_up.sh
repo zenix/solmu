@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST081 — VPN tunnel UP: real WireGuard connection to Docker server
 #
 # Starts a WireGuard server in a Docker container (--net=host), generates

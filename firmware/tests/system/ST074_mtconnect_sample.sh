@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST074 — mtconnect(mode=sample) → mqtt_pub with sequence tracking
 # The device first polls /current to bootstrap the sequence number,
 # then polls /sample?from=N&count=M on subsequent cycles. Verifies

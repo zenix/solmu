@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * ATECC608B Provisioning Firmware for IoT Edge Gateway
  *
  * This firmware provisions the ATECC608B secure element connected to the

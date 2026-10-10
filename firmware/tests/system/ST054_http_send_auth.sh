@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST054 — http_send with auth_header
 #
 # mqtt_sub (ingress) → http_send (egress) with Authorization header.

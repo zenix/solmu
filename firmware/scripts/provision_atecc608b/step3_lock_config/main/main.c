@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 3: Lock the ATECC608B config zone.
  * WARNING: This is PERMANENT and IRREVERSIBLE.
  * Requires typing "LOCK CONFIG" over serial to proceed. */

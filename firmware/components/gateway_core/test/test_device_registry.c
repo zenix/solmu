@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Device registry unit tests. Setup: device_registry_init(). Teardown: device_registry_clear(). */
 #include "unity.h"
 #include "device_registry.h"

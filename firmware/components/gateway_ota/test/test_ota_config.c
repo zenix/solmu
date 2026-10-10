@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * OTA config unit tests.
  *
  * ota_config_init() creates AND starts an MQTT client internally, so calling

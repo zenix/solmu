@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT009 — mqtt_sub → sign_payload → mqtt_pub
 # ATECC608B ECDSA P-256 signing (I2C-bound, ~300-700ms per operation).
 # Uses low send rate (3 msg/s) to observe actual crypto latency

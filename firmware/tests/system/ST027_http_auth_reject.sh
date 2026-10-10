@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST027 — http_listen(device_auth=true): auth rejection
 #
 # Case 1: wrong credential → HTTP 401, DLQ count=1, no egress

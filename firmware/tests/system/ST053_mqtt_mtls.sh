@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST053 — MQTT mTLS (mutual TLS)
 #
 # mqtt_sub (ingress) + mqtt_pub (egress), both with ca_cert_pem,

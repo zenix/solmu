@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT011 — mqtt_sub → nanopb_encode → mqtt_pub
 # JSON→TLV binary serialization. Measures encoding overhead.
 # Note: egress payload is binary TLV, so latency measurement from payload

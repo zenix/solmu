@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST015 — two concurrent pipelines receiving and forwarding independently
 #
 # Pipeline 1: mqtt_sub(pipe1/in) → (no stages) → mqtt_pub(pipe1/out)

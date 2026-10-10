@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * OTA firmware unit tests.
  *
  * IMPORTANT: Never call ota_firmware_start() with a real URL in tests --

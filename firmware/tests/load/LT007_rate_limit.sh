@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT007 — mqtt_sub → rate_limit (10 tok/s) → mqtt_pub
 # Sends at 20 msg/s into a 10 tok/s bucket. Expects ~50% DLQ.
 # Validates that effective egress rate matches configured token rate.

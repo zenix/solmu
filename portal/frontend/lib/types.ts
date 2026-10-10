@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Edge Device (physical ESP32/gateway hardware where configs are deployed)
 export interface EdgeDevice {
   id: string

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # common_load.sh — load test helpers, extends system/common.sh
 #
 # Source this file at the top of every load test script:

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST035 — mqtt_sub → mqtt_pub egress (standalone egress validation)
 #
 # Publishes {"value":35} on the ingress topic and verifies it arrives on

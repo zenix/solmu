@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """HTML report generator for IoT Gateway load tests.
 
 Produces a self-contained HTML report from load test JSON results.

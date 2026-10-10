@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #include "serial_cli.h"
 #include "battery_monitor.h"
 #include "dead_letter.h"

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST024 — http_listen(device_auth=true) Bearer token: valid credential → 200
 #
 # Sends a POST with a correct Bearer token + X-Device-Id header.

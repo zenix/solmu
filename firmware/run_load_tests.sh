@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # run_load_tests.sh — Run load/performance tests on a real ESP32 device.
 #
 # Usage:

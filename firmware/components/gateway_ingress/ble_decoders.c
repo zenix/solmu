@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * ble_decoders.c -- BLE advertisement decoder dispatch table
  *                   and RuuviTag Data Format 5 (RAWv2) decoder.
  *

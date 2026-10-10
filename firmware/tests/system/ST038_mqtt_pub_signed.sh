@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST038 — mqtt_sub → sign_payload → mqtt_pub (ECDSA-signed egress)
 #
 # Publishes {"value":38} on the ingress topic.  The firmware signs the

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Dead-letter queue unit tests. Setup: dlq_init(). Teardown: none. */
 #include "unity.h"
 #include "dead_letter.h"

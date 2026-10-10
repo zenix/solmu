@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 7: Write an X.509 device certificate (DER) to ATECC608B slot 8.
  * Slot 8 is always-writable, so this can be re-run anytime — even after
  * the data zone is locked.

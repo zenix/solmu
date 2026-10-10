@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # setup_wifi.sh — Create sdkconfig.defaults.local with Wi-Fi credentials.
 #
 # Usage:

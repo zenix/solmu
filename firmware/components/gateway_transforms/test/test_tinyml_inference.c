@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* tinyml_inference transform unit tests.
  * When CONFIG_GATEWAY_TRANSFORMS_TINYML=y: tests init paths (unknown/empty model, config parsing).
  * When disabled: test is ignored (descriptor not registered).

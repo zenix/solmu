@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import React from 'react'
 import { cn } from '@/lib/utils'
 import { LIMITS } from '@/lib/validators'

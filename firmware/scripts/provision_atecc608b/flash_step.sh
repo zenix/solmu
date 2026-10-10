@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # Flash a provisioning step firmware.
 # Usage: ./flash_step.sh <step_number> [--build]   e.g. ./flash_step.sh 1 --build
 #

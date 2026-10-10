@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT008 — mqtt_sub → enrich_metadata → mqtt_pub
 # JSON field injection transform. Measures JSON manipulation overhead.
 set -euo pipefail

@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_http_pull.c -- Unit tests for the http_pull ingress module.
  *
  * Tests cover:

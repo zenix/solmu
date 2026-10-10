@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST073 — mtconnect(mode=current, data_items=["SpindleSpeed"]) → mqtt_pub
 # The device polls a mock MTConnect agent every 2 s in /current mode.
 # The host subscribes to the MQTT egress topic and verifies that a

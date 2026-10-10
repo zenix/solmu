@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * crypto_store unit tests.
  *
  * All tests run in dev-mode fallback (zero key, software AES-256-GCM) because

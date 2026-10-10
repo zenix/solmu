@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST075 — VPN CLI: "vpn status" on device with no WireGuard config
 #
 # Verifies the serial CLI vpn command works in the base case (no wireguard

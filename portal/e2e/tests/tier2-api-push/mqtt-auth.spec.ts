@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Tier 2 API-Seeded Tests: MQTT Auth (ST031, ST034, ST051-ST053, ST059)
  */

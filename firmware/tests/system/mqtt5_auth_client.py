@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """MQTT 5.0 Enhanced Authentication client for IoT gateway system tests.
 
 Implements the IOTGW-HMAC-SHA256 challenge-response authentication:

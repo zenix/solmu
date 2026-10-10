@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # Build tflite_model partition image for system test ST020.
 # Usage: build_model_partition.sh [path_to.tflite]
 #   If no arg: use tests/system/data/minimal_identity.tflite (create with gen_minimal_model.py if missing).

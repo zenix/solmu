@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * TLS helper unit tests.
  *
  * security_mgr_init() is NOT called because atcab_init() performs blocking

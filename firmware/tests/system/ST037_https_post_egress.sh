@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST037 — mqtt_sub → https_post egress (with auth_header verification)
 #
 # Publishes {"value":37} on the MQTT ingress; the device forwards it via

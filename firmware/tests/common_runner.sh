@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # common_runner.sh — Shared functions for test runner scripts.
 #
 # Sourced by run_unit_tests.sh, run_system_tests.sh, run_load_tests.sh.

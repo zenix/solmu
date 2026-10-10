@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT017 — mqtt_sub → tinyml_inference (minimal_identity model) → mqtt_pub
 # Measures TensorFlow Lite Micro inference overhead per message.
 # Requires model partition: tests/system/data/tflite_model.bin

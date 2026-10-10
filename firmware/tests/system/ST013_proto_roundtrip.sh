@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST013 — mqtt_sub → nanopb_encode → nanopb_decode → mqtt_pub (protobuf roundtrip)
 #
 # NOTE: This test requires the nanopb encode/decode modules to be compiled with

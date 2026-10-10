@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST017 — tcp_listen(port=9000) → mqtt_pub
 #
 # The device opens a TCP server socket on port 9000. The host connects and

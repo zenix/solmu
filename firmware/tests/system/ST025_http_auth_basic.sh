@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST025 — http_listen(device_auth=true) Basic auth: valid credential → 200
 #
 # Sends a POST with Authorization: Basic base64(sensor_b:secret_psk_b).

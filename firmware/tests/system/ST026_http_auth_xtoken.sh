@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST026 — http_listen(device_auth=true) X-Device-Id + X-Device-Token: valid → 200
 #
 # Sends a POST with X-Device-Id and X-Device-Token custom headers.

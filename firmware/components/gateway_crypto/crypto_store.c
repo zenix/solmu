@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /**
  * @file crypto_store.c
  * @brief Credential encryption for ESP32 IoT gateway using ATECC608B.

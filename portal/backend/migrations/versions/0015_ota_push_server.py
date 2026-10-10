@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add push OTA server support: push_server_url on edge_devices,
 signature_b64 on firmware_images, nullable config_id on push_events.
 

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT023 — http_listen with userpass auth → mqtt_pub
 #
 # Baseline: LT002 (unauthenticated HTTP ingress).

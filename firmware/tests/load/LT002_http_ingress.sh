@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT002 — http_listen → mqtt_pub (HTTP ingress overhead)
 # Flash-mode only: requires host→device HTTP connections.
 set -euo pipefail

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #include "tls_helper.h"
 #include "security_mgr.h"
 #include "esp_log.h"

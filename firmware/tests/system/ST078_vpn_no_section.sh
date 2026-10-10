@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST078 — VPN absent: no wireguard section in config
 #
 # Boots with a standard config that has no "wireguard" key.

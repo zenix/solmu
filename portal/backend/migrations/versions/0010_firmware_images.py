@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add firmware_images table for storing firmware binaries for OTA.
 
 Revision ID: 0010

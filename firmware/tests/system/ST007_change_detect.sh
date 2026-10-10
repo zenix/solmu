@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST007 — mqtt_sub → change_detect(field=value, delta=5.0) → mqtt_pub
 # Sequence:
 #   value=10  → first value, always passes

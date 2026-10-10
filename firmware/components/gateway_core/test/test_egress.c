@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Mock egress for pipeline_router integration tests. Stores received messages for test assertions. */
 #include "module_registry.h"
 #include "message.h"

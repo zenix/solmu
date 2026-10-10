@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST042 — mqtt_sub → aws_iot egress (HTTPS POST to AWS IoT mock, no mTLS)
 #
 # Publishes {"value":42} on the MQTT ingress; the device forwards it via

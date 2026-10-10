@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST020 — mqtt_sub → tinyml_inference (model from partition tflite_model) → mqtt_pub
 # Requires: model partition image at tests/system/data/tflite_model.bin (build with
 #   scripts/build_model_partition.sh; create minimal_identity.tflite with scripts/gen_minimal_model.py if needed).

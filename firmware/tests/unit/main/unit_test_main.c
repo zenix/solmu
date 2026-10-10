@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* IoT Edge Gateway — Unity test runner.
  * This main is used when building the test subproject (from test/ directory).
  */

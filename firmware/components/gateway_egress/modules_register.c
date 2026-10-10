@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #include "module_registry.h"
 
 extern const module_descriptor_t mqtt_pub_descriptor;

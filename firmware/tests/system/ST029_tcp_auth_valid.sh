@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST029 — tcp_listen(device_auth=true): valid JSON auth frame + data → egress
 #
 # Sends the JSON auth frame {"id":"...","token":"..."} as the first message

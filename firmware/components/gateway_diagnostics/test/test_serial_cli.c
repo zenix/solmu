@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * Serial CLI unit tests.
  *
  * serial_cli_init() takes over the UART/USB-serial-JTAG console, which

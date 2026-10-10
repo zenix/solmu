@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Start/stop a local Mosquitto broker for E2E tests.
  * Parallels common.sh's start_mqtt_broker / stop_mqtt_broker.

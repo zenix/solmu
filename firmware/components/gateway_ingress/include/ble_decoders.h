@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * ble_decoders.h -- Pluggable BLE advertisement decoder interface.
  *
  * Each decoder handles a specific BT SIG manufacturer ID and parses

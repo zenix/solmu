@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT005 — mqtt_sub → range_check → mqtt_pub
 # Lightweight filter. All messages pass (value in [0,100]).
 # Measures filter dispatch overhead with minimal CPU work.

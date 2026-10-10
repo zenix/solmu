@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST030 — tcp_listen(device_auth=true): invalid auth frame → connection closed
 #
 # Sends a JSON auth frame with the wrong token.  The firmware silently

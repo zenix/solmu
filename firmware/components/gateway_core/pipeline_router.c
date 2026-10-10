@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #include "pipeline_router.h"
 #include "device_registry.h"
 #include "dead_letter.h"

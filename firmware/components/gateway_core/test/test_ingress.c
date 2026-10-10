@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Mock ingress for pipeline_router integration tests. Pushes messages to pipeline queue when test calls test_ingress_push_message(). */
 #include "module_registry.h"
 #include "message.h"

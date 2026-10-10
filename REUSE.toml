@@ -1,0 +1,90 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# Licensing for files that cannot carry their own SPDX header.
+# See https://reuse.software/spec/ and README.md "License".
+version = 1
+
+# ---------------------------------------------------------------------------
+# Default for own code and config: Apache-2.0
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = ["firmware/**", "portal/**", "dev/**", ".github/**", "tools/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Jari Timonen"
+SPDX-License-Identifier = "Apache-2.0"
+
+# ---------------------------------------------------------------------------
+# Documentation and diagrams: CC-BY-4.0
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = ["docs/**", "**/*.md", "**/*.svg"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Jari Timonen"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# ---------------------------------------------------------------------------
+# Hardware design files: CERN-OHL-P-2.0
+# The schematic and PCB embed symbols/footprints for BQ25185DLHR, MAX17048G+T10,
+# AP2112R5-3.3 and ESP32-C6-WROOM-1U-N8 obtained from third-party libraries
+# (SnapEDA, LCSC/EasyEDA). Those models remain under their providers' terms
+# and are not relicensed here; see hardware/README.md.
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = ["hardware/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Jari Timonen"
+SPDX-License-Identifier = "CERN-OHL-P-2.0"
+
+# ---------------------------------------------------------------------------
+# Trivial / generated files: CC0-1.0
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = [
+  "**/package-lock.json",
+  "firmware/dependencies.lock",
+  "**/.gitignore",
+  "**/.gitkeep",
+  "**/.env.example",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Jari Timonen"
+SPDX-License-Identifier = "CC0-1.0"
+
+# ---------------------------------------------------------------------------
+# Vendored third-party code (keeps its own license)
+# ---------------------------------------------------------------------------
+[[annotations]]
+path = "firmware/components/esp_wireguard/**"
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "2021 Daniel Hope (www.floorsense.nz)",
+  "2021 Kenta Ida",
+  "2022 Tomoyuki Sakurai",
+]
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "firmware/components/esp_wireguard/src/crypto/refc/x25519*"
+precedence = "override"
+SPDX-FileCopyrightText = "2015-2016 Cryptography Research, Inc."
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "firmware/components/esp_wireguard/src/crypto/refc/poly1305-donna*"
+precedence = "override"
+SPDX-FileCopyrightText = "Andrew Moon"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "firmware/components/esp_wireguard/src/nacl/**"
+precedence = "override"
+SPDX-FileCopyrightText = "D. J. Bernstein"
+SPDX-License-Identifier = "LicenseRef-PublicDomain"
+
+[[annotations]]
+path = "firmware/components/gateway_ingress/yxml/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2013-2014 Yoran Heling"
+SPDX-License-Identifier = "MIT"

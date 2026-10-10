@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT019_crypto_serial_throughput — Serial CLI crypto encrypt command throughput.
 # Sends N "crypto encrypt <base64>" commands in rapid succession via the
 # device's serial CLI and measures per-command latency.

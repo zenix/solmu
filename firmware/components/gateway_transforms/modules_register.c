@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #include "module_registry.h"
 #if defined(CONFIG_GATEWAY_TRANSFORMS_TINYML)
 extern void tinyml_inference_register(void);

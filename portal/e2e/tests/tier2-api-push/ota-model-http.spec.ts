@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Tier 2 API-Seeded Tests: Model OTA via HTTP Push (ST025, ST065)
  * @tags @ota @http-push

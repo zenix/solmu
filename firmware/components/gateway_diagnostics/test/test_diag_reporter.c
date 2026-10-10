@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * Diagnostics reporter unit tests.
  *
  * diag_reporter_init() creates a FreeRTOS task that periodically logs

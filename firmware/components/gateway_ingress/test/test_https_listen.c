@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_https_listen.c -- Unit tests for the https_listen ingress module.
  *
  * Tests cover init-only paths because TLS requires server certificates

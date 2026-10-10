@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add hw_addr column to devices table.
 
 Hardware address field (e.g. BLE MAC "AA:BB:CC:DD:EE:FF") on device

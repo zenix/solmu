@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT001 — mqtt_sub → mqtt_pub baseline (no stages)
 # Measures raw MQTT passthrough throughput and latency ceiling.
 set -euo pipefail

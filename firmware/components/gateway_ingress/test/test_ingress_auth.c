@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_ingress_auth.c — Unit tests for ingress_auth atecc_slot routing.
  *
  * Tests:

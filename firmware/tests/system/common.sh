@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # common.sh — shared helpers for IoT Edge Gateway system tests.
 #
 # Source this file at the top of every test script:

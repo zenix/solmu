@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST057 — https_post with mTLS (mutual TLS)
 #
 # mqtt_sub (ingress) → https_post (egress) with ca_cert_pem,

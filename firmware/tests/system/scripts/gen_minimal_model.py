@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """
 Generate a minimal TFLite model for system test ST020: 1 float input, 1 float output (identity).
 Requires: pip install tensorflow (or tensorflow-cpu)

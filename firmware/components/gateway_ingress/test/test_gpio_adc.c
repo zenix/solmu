@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_gpio_adc.c -- Unit tests for the gpio_adc ingress module.
  *
  * Tests cover:

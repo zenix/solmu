@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * MQTT verification helper — wraps mqtt.js for test assertions.
  * Parallels common.sh's mqtt_subscribe_bg / mqtt_wait_result / mqtt_publish.

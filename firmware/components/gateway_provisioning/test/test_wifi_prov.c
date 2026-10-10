@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * Wi-Fi provisioning unit tests.
  *
  * wifi_prov_is_provisioned() checks the s_connected flag which is false

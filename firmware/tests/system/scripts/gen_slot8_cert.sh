@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # gen_slot8_cert.sh — Generate a device cert for ATECC608B slot 8
 #                     using the slot 0 public key (opaque signing).
 #

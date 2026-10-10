@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * mqtt_listen ingress module
  *
  * Runs a minimal receive-only MQTT broker on a configurable TCP port.

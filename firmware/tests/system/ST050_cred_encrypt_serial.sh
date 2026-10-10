@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST050 — Serial crypto commands: status, encrypt, and salt uniqueness.
 #
 # Exercises the device-side "crypto" console commands:

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 import type { ConfigRecord, PushEvent } from '@/lib/types'
 
 const ATECC_TYPES = new Set(['aws_iot', 'azure_iot', 'gcp_wif', 'sign_payload'])

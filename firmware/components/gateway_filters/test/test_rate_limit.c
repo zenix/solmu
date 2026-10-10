@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* rate_limit filter tests.
  *
  * Note: rate_limit_process() uses xTaskGetTickCount() for token refill, so

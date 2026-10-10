@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* unit_convert transform tests. Setup: msg_pool_init(), init stage. Teardown: stop stage. */
 #include "unity.h"
 #include "message.h"

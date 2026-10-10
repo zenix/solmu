@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_tcp_listen.c -- Unit tests for the tcp_listen ingress module.
  *
  * Tests cover:

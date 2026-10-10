@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add per-device security fields to edge_devices.
 
 Moves HMAC signing key and topic prefix from global settings to per-device,

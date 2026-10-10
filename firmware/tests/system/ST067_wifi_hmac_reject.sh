@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST067 — WiFi HMAC authentication: reject invalid HMAC on locked device
 #
 # Tests that a locked device rejects wifi set / wifi clear with an invalid HMAC.

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Verify ECDSA P-256 signature appended by the sign_payload transform.
 
 The sign_payload firmware transform appends a raw 64-byte ECDSA-P256

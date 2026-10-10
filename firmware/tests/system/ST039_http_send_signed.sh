@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST039 — mqtt_sub → sign_payload → http_send (ECDSA-signed HTTP egress)
 #
 # Publishes {"value":39} on the MQTT ingress.  The firmware signs the

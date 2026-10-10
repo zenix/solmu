@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST045 — mqtt_sub → gcp_wif egress (3-leg WIF token exchange with config PEM)
 #
 # Publishes {"value":45} on the MQTT ingress; the device forwards it via

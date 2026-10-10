@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # build.sh — Build SOLMU gateway firmware via Docker (macOS + Linux).
 # No local ESP-IDF installation required.
 #

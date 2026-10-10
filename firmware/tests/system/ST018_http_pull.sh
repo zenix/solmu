@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST018 — http_pull(url=http://10.0.0.1:8080/data.json, interval_ms=2000) → mqtt_pub
 # The device polls a local Python HTTP server every 2 s. The host serves a
 # fixture JSON file and subscribes to the MQTT egress topic to verify receipt.

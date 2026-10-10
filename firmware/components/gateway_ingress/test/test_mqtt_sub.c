@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_mqtt_sub.c — Unit tests for the mqtt_sub ingress module.
  *
  * Tests cover:

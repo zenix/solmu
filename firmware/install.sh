@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # install.sh — Bootstrap dev dependencies for iot-gw-esp32 on macOS (Intel/ARM)
 # and Ubuntu/Debian.
 #

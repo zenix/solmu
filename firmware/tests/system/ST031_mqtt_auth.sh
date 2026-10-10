@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST031 — mqtt_listen(port=1884, device_auth=true): username/password auth
 #
 # Round 1: valid credentials → CONNACK RC=0, PUBLISH forwarded to egress

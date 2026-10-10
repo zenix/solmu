@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST005 — mqtt_sub → rate_limit(max_tokens=3, refill_ms=30000) → mqtt_pub
 # Publishes 5 messages in rapid succession. The first 3 must pass; the last 2
 # must be rate-limited (DLQ count = 2).

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST028 — http_listen(device_auth=true): no auth headers / X-Device-Id only
 #
 # Case 1: no auth headers at all → HTTP 403, DLQ count=1

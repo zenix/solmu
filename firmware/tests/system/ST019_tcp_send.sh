@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST019 — mqtt_sub → tcp_send(host=10.0.0.1, port=9001)
 # Publishes a message on the MQTT ingress; the device forwards it over TCP to a
 # socat listener on the host. The received data must contain the original payload.

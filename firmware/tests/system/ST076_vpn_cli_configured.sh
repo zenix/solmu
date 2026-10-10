@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST076 — VPN CLI: "vpn status" on device with WireGuard config
 #
 # Boots with a wireguard section in the config (unreachable peer at 192.0.2.1).

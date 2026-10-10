@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # run_unit_tests.sh — build and run Unity unit tests for the IoT Edge Gateway.
 #
 # Usage:

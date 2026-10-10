@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_https_pull.c -- Unit tests for the https_pull ingress module.
  *
  * Tests cover init-only paths because HTTPS pull requires a remote TLS

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* VPN manager unit tests — config parsing and state machine (no real WireGuard). */
 #include "unity.h"
 #include "vpn_mgr.h"

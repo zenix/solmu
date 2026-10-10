@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT014 — mqtt_sub → mqtt_pub + http_send + tcp_send (3-way fan-out)
 # Flash-mode only: requires host-side HTTP and TCP receivers.
 # Measures fan-out overhead and per-egress delivery rate.

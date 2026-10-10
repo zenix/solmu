@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # run_all_tests.sh — Run all IoT Gateway test suites (system, load, unit)
 # and generate a combined HTML dashboard.
 #

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT016 — Ramp to exhaustion: mqtt_sub → mqtt_pub (no stages)
 # Starts at LOAD_RAMP_START msg/s, increases by LOAD_RAMP_STEP every
 # LOAD_RAMP_STEP_S seconds, up to LOAD_RAMP_MAX.

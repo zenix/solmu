@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST077 — VPN disabled: wireguard section with enabled=false
 #
 # Boots with a wireguard config section that has "enabled":false.

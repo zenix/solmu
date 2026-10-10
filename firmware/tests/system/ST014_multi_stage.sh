@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST014 — mqtt_sub → range_check(0–200) → unit_convert(value, ×0.5) → json_map(half→reading) → mqtt_pub
 # Input:  {"value":100}
 # Pipeline:

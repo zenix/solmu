@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 // Ingress defaults
 export const ingressDefaults: Record<string, Record<string, unknown>> = {
   mqtt_listen: { port: 1883, auth: {} },

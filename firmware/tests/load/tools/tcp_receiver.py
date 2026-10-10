@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """TCP message receiver for load testing.
 
 Listens on a TCP port and records each newline-delimited JSON message with

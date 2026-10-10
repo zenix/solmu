@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 #include "device_registry.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"

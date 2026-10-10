@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # Build SOLMU gateway firmware in a Docker container.
 # Usage: ./docker-build.sh [OPTIONS]
 #   --out-dir DIR       Write build artifacts to DIR (host path) instead of ./build

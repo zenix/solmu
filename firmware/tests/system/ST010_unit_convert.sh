@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST010 — mqtt_sub → unit_convert(celsius → fahrenheit: y = 1.8x + 32) → mqtt_pub
 # Input:  {"celsius":0}
 # Output: {"celsius":0,"fahrenheit":32.0}

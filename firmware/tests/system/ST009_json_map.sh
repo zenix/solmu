@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST009 — mqtt_sub → json_map(value→reading, drop raw) → mqtt_pub
 # Input:  {"value":55,"raw":999}
 # Output: {"reading":55}  (value renamed to reading, raw field dropped)

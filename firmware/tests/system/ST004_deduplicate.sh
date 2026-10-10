@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST004 — mqtt_sub → deduplicate(window_ms=5000) → mqtt_pub
 # Sends the same payload twice within the dedup window; only the first message
 # must reach egress. The second is suppressed (DLQ count = 1).

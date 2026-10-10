@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Rename auth_user/auth_pass to username/password in HTTP module configs.
 
 For each config_json row in the configs table:

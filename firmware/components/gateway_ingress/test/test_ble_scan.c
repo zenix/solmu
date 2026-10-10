@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_ble_scan.c -- Unit tests for the ble_scan ingress module lifecycle.
  *
  * Tests cover:

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # detect_host_ip.sh — Portable LAN IP detection for macOS and Linux.
 #
 # Usage (sourced):

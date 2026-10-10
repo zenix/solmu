@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * HTTP/TCP mock servers for egress and auth tests.
  * Parallels common.sh's start_http_post_receiver, start_http_auth_server, start_tcp_listener.

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT018_encrypted_pipeline — mqtt_sub ($encrypt: PSK credential) → mqtt_pub
 # Validates that $encrypt: prefixed credentials in the pipeline config do not
 # impose per-message overhead: decryption happens once at boot during NVS load,

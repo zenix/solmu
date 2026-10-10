@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * mtconnect.c — MTConnect ingress plugin.
  *
  * Polls an MTConnect Agent over HTTP REST and extracts data items

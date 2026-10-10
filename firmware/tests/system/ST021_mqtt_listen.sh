@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST021 — mqtt_listen(port=1883) → mqtt_pub
 #
 # The device runs an embedded receive-only MQTT broker.  The host connects as

@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Config manager unit tests. Setup: nvs_flash_erase(), nvs_flash_init(), config_manager_init(). */
 #include "unity.h"
 #include "config_manager.h"

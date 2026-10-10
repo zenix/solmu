@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST002 — mqtt_sub → range_check(0–100) → mqtt_pub  [in-range value passes]
 # Publishes a value within the configured range and expects it at egress.
 set -euo pipefail

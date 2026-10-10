@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add vpn_profiles table and vpn_profile_id to named_configurations.
 
 VPN profiles are reusable WireGuard configurations that can be attached

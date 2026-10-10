@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Pipeline router integration test. Uses test_ingress and test_egress mocks; no external services. */
 #include "unity.h"
 #include "message.h"

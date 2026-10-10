@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST068 — WiFi HMAC authentication: accept valid HMAC on locked device
 #
 # Tests that a locked device accepts wifi clear with a valid HMAC.

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST016 — http_listen(port=8080, path=/data) → mqtt_pub
 #
 # The device runs an HTTP server. The host POSTs JSON to it; the message is

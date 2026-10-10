@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 1: Read ATECC608B chip info (READ-ONLY — no writes) */
 #include <stdio.h>
 #include <string.h>

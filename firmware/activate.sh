@@ -1,4 +1,9 @@
 #! /bin/sh
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # activate.sh — Source ESP-IDF for native (non-Docker) development.
 # Only needed if you're NOT using ./build.sh (which uses Docker).
 # Searches common install locations; override with IDF_PATH env var.

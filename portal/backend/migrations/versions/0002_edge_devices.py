@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add edge_devices table and edge_device_id FK column to push_events.
 
 Revision ID: 0002

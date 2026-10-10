@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT010 — mqtt_sub → unit_convert + json_map → mqtt_pub
 # Chained lightweight transforms (linear math + JSON field rename).
 set -euo pipefail

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT015 — 3 concurrent mqtt_sub → range_check → mqtt_pub pipelines
 # Tests shared message pool contention and FreeRTOS scheduler fairness.
 # Each pipeline gets RATE/3 msg/s; total ingress = RATE msg/s.

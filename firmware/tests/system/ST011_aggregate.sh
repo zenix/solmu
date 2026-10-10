@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST011 — mqtt_sub → aggregate(field=value, window_count=3) → mqtt_pub
 # Sends 3 messages. The first two are accumulated (DLQ count = 2); the third
 # triggers emission of a JSON object containing avg, min, max, count=3.

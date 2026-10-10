@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * OTA model unit tests.
  *
  * ota_model_init() creates AND starts an MQTT client internally, so calling

@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * gcp_wif.c — GCP Workload Identity Federation (X.509) egress.
  *
  * Uses mTLS to STS token exchange, then IAM generateIdToken, then POST

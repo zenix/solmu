@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST055 — http_pull with auth_header
 #
 # http_pull (ingress) with Authorization header → mqtt_pub (egress).

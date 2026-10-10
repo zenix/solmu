@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT022 — MQTT Subscribe with userpass catch-all device attribution
 #
 # Verifies throughput with a "userpass" auth entry acting as catch-all

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Add wifi_prov_hmac_key_hex to edge_devices.
 
 Moves WiFi provisioning HMAC key from global settings to per-device,

@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * mtc_xml_parser.h — SAX-based MTConnect XML parser using yxml.
  *
  * Extracts data items from MTConnect /current and /sample XML responses.

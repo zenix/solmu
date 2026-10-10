@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST003 — mqtt_sub → range_check(0–100) → mqtt_pub  [out-of-range value blocked]
 # Publishes a value outside the configured range, expects no egress message and
 # exactly one DLQ entry (reason: FILTERED).

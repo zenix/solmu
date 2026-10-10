@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 Jari Timonen
+//
+// SPDX-License-Identifier: Apache-2.0
+
 /**
  * Client-side crypto helper functions using the Web Crypto API.
  * No secrets are sent to any server — all computation happens in the browser.

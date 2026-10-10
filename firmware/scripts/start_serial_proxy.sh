@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # start_serial_proxy.sh — Expose a USB-serial port over RFC 2217 (TCP).
 #
 # Used by run_system_tests_docker.sh and run_load_tests_docker.sh on macOS,

@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST036 — mqtt_sub → http_send egress (new module)
 #
 # Publishes {"value":36} on the MQTT ingress; the device forwards it via

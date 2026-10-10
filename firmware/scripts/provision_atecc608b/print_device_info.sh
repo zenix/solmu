@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # print_device_info.sh — Read ATECC608B chip info via secure_cert_mfg.py.
 # Auto-detects serial port on macOS (/dev/cu.*) and Linux (/dev/ttyACM*, /dev/ttyUSB*).
 # Override port with: DEVICE_PORT=/dev/cu.usbmodem101 ./print_device_info.sh

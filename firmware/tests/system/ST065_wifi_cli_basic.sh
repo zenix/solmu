@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST065 — WiFi CLI basic commands: scan, get (factory state), clear (noop)
 #
 # Tests the serial CLI wifi commands on a device in factory (UNLOCKED) state.

@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Load test report generator.
 
 Consumes sent/recv/metrics JSONL files and produces throughput, latency,

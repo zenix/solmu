@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT004 — mqtt_listen → mqtt_pub (embedded MQTT broker overhead)
 # Flash-mode only: host connects as MQTT client to the device's embedded broker.
 set -euo pipefail

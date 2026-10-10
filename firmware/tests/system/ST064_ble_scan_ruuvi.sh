@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST064 — ble_scan (RuuviTag DF5) → range_check → mqtt_pub
 #
 # Verifies that BLE scanning picks up a nearby RuuviTag, decodes its

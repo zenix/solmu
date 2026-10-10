@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Message pool unit tests. Setup: msg_pool_init(). Teardown: none. */
 #include "unity.h"
 #include "message.h"

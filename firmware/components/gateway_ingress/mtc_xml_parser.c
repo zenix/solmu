@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * mtc_xml_parser.c — SAX parser for MTConnect XML using yxml.
  *
  * State machine walks the MTConnect XML structure:

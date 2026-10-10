@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST046 — mqtt_sub → gcp_wif egress with ATECC slot 8 cert (3-leg WIF)
 #
 # Same as ST045 but client_cert_pem is empty in config, which triggers

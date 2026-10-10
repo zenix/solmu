@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST047 — mqtt_sub → aws_iot egress error path (HTTP 403 → DLQ)
 #
 # The AWS IoT mock is started with --reject-all (returns 403 for every

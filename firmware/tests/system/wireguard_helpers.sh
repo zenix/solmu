@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # wireguard_helpers.sh — Docker-based WireGuard server for system tests.
 #
 # Provides start_wg_server / stop_wg_server and exports:

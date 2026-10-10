@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 4: Generate ECC keys and write HMAC keys.
  * Requires config zone locked (step 3).
  * SAVE ALL KEY MATERIAL — it is printed once and cannot be recovered. */

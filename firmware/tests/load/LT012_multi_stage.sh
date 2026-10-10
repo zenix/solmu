@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT012 — Realistic 5-stage pipeline:
 #   mqtt_sub → deduplicate → range_check → unit_convert → enrich_metadata → json_map → mqtt_pub
 # All stages are software-only (no ATECC). Measures cumulative stage overhead.

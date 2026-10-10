@@ -1,4 +1,9 @@
 #!/usr/bin/env python3
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 """Rate-controlled HTTP POST sender for load testing.
 
 Sends JSON payloads at a precise rate using requests.

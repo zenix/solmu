@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # LT025 — mtconnect(mode=sample, 500ms) → mqtt_pub (sustained + sequence tracking)
 # The device polls a mock MTConnect agent at 2 Hz in /sample mode.
 # Validates throughput AND monotonically increasing sequence values under load.

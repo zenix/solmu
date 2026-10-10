@@ -1,3 +1,9 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 /* Step 2: Write SlotConfig + KeyConfig to ATECC608B config zone.
  * This is REVERSIBLE — config zone is not locked yet.
  * You can re-flash and re-run this step to try different configs.

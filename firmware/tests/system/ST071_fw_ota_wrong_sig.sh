@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST071 — Firmware OTA rejection: wrong ECDSA signature → NACK
 #
 # Requires .ota_sign_privkey (ECDSA P-256 PEM) in tests/system/.

@@ -1,4 +1,10 @@
 /*
+ * SPDX-FileCopyrightText: 2026 Jari Timonen
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/*
  * test_ble_decoders.c -- Unit tests for BLE advertisement decoders.
  *
  * Tests cover:

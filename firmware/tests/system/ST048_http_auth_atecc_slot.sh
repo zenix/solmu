@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: Apache-2.0
+
 # ST048 — http_listen(atecc_slot=4): HMAC-signed request via ATECC hardware slot
 #
 # Same auth flow as ST032, but the device config uses "atecc_slot": 4 instead
