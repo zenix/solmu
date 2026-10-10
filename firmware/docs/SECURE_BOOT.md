@@ -1,6 +1,6 @@
 # Secure Boot V2 & Flash Encryption — Production Readiness Guide
 
-This guide covers enabling ESP32-C6 Secure Boot V2 and flash encryption for the IoT Edge Gateway. These are **complementary** to the existing ATECC608B OTA signature verification — secure boot protects the boot chain, while ATECC OTA verification protects runtime firmware updates.
+This guide covers enabling ESP32-C6 Secure Boot V2 and flash encryption for the SOLMU gateway. These are **complementary** to the existing ATECC608B OTA signature verification — secure boot protects the boot chain, while ATECC OTA verification protects runtime firmware updates.
 
 > **WARNING**: Several steps in this guide burn eFuses and are **PERMANENT and IRREVERSIBLE**. Test on a spare device first.
 

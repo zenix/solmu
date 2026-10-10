@@ -1,7 +1,7 @@
-# IoT Edge Gateway — ATECC608B Security Features
+# SOLMU — ATECC608B Security Features
 
 This document describes all security features provided by the **ATECC608B** hardware
-security module integrated into the IoT Edge Gateway firmware running on the
+security module integrated into the SOLMU gateway firmware running on the
 ESP32-C6-DevKitC-1.
 
 ---
@@ -538,7 +538,8 @@ security operation checks `security_mgr_is_available()` first:
 | Device HMAC auth | Hardware HMAC (slot 4) | mbedtls HMAC with stored key |
 | Payload signing | ECDSA via slot 0 | Skipped (unsigned) |
 | Azure SAS tokens | Hardware HMAC (slot 1) | Software HMAC |
-| Config OTA verify | Hardware HMAC (slot 1) | Software HMAC or accept unsigned |
+| Config / model OTA verify | Hardware HMAC (slot 1) | Disabled: config and model OTA refuse to start |
+| Firmware OTA verify | ECDSA, public key in slot 10 | **Not verified**: unsigned images are accepted over MQTT; the HTTP push server refuses |
 | WiFi HMAC verify | Hardware HMAC (slot 15) | Skipped (log warning) |
 | TLS certificates | Read from slot 8 | Use config-supplied PEM |
 | Credential encryption | Hardware AES-GCM (slot 6) | Software AES-256-GCM (dev mode) |

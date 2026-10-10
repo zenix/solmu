@@ -1,18 +1,24 @@
-# IoT Edge Gateway
+# SOLMU firmware
 
-> **A production-ready, pipeline-driven edge gateway for ESP32 — connect any sensor to any cloud in minutes, with zero recompile.**
+Pipeline-driven edge gateway firmware for the ESP32-C6, built on ESP-IDF 5.5 and FreeRTOS. It ingests sensor data, filters and transforms it, and forwards it to brokers and clouds. Everything is configured at runtime through a JSON document stored in flash.
 
-Built on **ESP-IDF 5.x** and **FreeRTOS**, the IoT Edge Gateway turns an ESP32-C6 into a smart data router that ingests, filters, transforms, and forwards sensor data — all configured at runtime through a single JSON document stored in flash.
+> Part of [SOLMU](../README.md). New here? Start with the [quickstart](../docs/quickstart.md). Before deploying anything, read the [security model](../docs/security-model.md) and the [known limitations](../SECURITY.md#known-limitations).
 
 ---
 
-## Why IoT Edge Gateway?
+## Why
 
-Most IoT firmware is hard-coded: change the cloud target, change the filter threshold, add a new sensor — rebuild and reflash. This gateway eliminates that cycle.
+Most IoT firmware is hard-coded: to change the cloud target, change a filter threshold or add a sensor, you rebuild and reflash. SOLMU moves that into configuration:
 
-- **Pipeline config lives in NVS**, not in code. Push a new JSON config over MQTT and the router reloads in place — no reboot, no recompile.
-- **Every module is a plugin.** Adding a new ingress source or egress target is one `.c` file. No changes to the router, no changes to main.
-- **Hardware security is first-class.** An ATECC608B secure element provides ECDSA device identity, HMAC-SHA256 for config authentication, AES-128-GCM credential encryption, and mTLS client certificates — with graceful software fallback for simulation and prototyping.
+- **The pipeline config lives in NVS, not in code.** Change it over the serial console, or over MQTT as a signed config update (needs the ATECC608B). The router reloads in place, with no reboot and no recompile.
+- **Every module is a plugin.** A new ingress source or egress target is one `.c` file, with no changes to the router or to `main`.
+- **Hardware security is optional but first-class.** An ATECC608B secure element provides:
+  - ECDSA device identity
+  - HMAC-authenticated config updates
+  - AES-128-GCM credential encryption
+  - mTLS client certificates
+
+  An insecure software fallback lets you develop on a stock DevKit.
 
 ---
 
@@ -46,7 +52,7 @@ Most IoT firmware is hard-coded: change the cloud target, change the filter thre
 - **Credential encryption** at rest via hardware AES-GCM (slot 6/7 with rotation) or HMAC-KDF (slot 13, key-separated)
 - **Key rotation** — AES credential keys rotatable between slot 6 and 7 via CLI; legacy v1 blobs migratable to slot 13
 - **WiFi credential protection** — HMAC-SHA256 challenge/response via ATECC slot 15 locks credential changes; factory reset via GPIO9 boot button (3 s hold)
-- Graceful software fallback when no secure element is present (dev boards)
+- Software fallback when no secure element is present (dev boards, **insecure**: see the [security model](../docs/security-model.md))
 
 ### OTA Updates
 
@@ -94,7 +100,7 @@ Most IoT firmware is hard-coded: change the cloud target, change the filter thre
 
 | Component | Part | Notes |
 |-----------|------|-------|
-| MCU | ESP32-C6 N8 (primary) or ESP32-C3-MINI-1 | RISC-V, Wi-Fi 6 on C6 |
+| MCU | ESP32-C6 (8 MB flash), e.g. the [SOLMU board](../hardware/README.md) or ESP32-C6-DevKitC-1 | RISC-V, Wi-Fi 6 |
 | Secure element | ATECC608B via STEMMA QT | I²C on GPIO 6/7, addr 0x60 |
 | Connectivity | Wi-Fi STA | Ethernet deferred |
 
@@ -222,6 +228,7 @@ cp sdkconfig.defaults.local.template sdkconfig.defaults.local
 ```bash
 ./build.sh            # build in Docker — artifacts in ./build/ (macOS + Ubuntu)
 ./build.sh --clean    # full clean build
+./build.sh --devkit   # stock DevKit without ATECC608B (INSECURE dev mode) — artifacts in ./build-devkit/
 ```
 
 No `source activate.sh` needed. The build runs inside `espressif/idf:v5.5.3`.

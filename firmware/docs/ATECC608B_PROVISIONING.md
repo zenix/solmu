@@ -1,9 +1,14 @@
 # ATECC608B Provisioning Guide
 
 Step-by-step instructions for provisioning the ATECC608B (TrustCustom) secure
-element on the IoT Edge Gateway. This is a **one-time, irreversible process** —
+element on the SOLMU gateway. This is a **one-time, irreversible process** —
 once the config and data zones are locked, slot permissions and secret keys can
 never be changed.
+
+> **Practise on a spare chip first.** Locking the config and data zones is
+> permanent; Microchip's own documentation warns that a locked device cannot
+> be reconfigured. A mistake here costs you the chip (or the whole board, if
+> the chip is soldered on).
 
 > **See also:**
 > - [ATECC608B_SECURITY.md](ATECC608B_SECURITY.md) — security architecture and

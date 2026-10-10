@@ -1,4 +1,4 @@
-# IoT Edge Gateway — Software Architecture
+# SOLMU — Software Architecture
 
 > **Target Hardware**: ESP32-C6 N8 (512 KB SRAM, 8 MB flash, primary) · ESP32-C3-MINI-1 (400 KB SRAM, 4 MB flash)
 > **RTOS**: FreeRTOS (ESP-IDF 5.x)  

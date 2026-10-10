@@ -1,6 +1,14 @@
-# IoT Edge Gateway Configuration UI
+# SOLMU portal
 
-A web-based configuration tool for ESP32-based IoT edge gateway devices. Build and manage data pipelines, register device identities, and deploy configurations to devices over MQTT or Serial.
+A web-based configuration tool for SOLMU gateways. Use it to build and manage data pipelines, register device identities, and deploy configurations to devices over MQTT or Serial.
+
+> [!CAUTION]
+> **The portal has no authentication or authorization.** Anyone who can reach
+> the API or UI can read stored credentials, change configurations, and push
+> firmware to your gateways.
+>
+> By default both ports bind to `127.0.0.1`. Only change `BIND_ADDRESS` on an
+> isolated network you trust. See [../SECURITY.md](../SECURITY.md).
 
 ## Prerequisites
 
@@ -10,8 +18,10 @@ A web-based configuration tool for ESP32-based IoT edge gateway devices. Build a
 ## Quick Start
 
 ```bash
-# 1. Copy the example environment file
+# 1. Copy the example environment file, then set POSTGRES_PASSWORD and
+#    CREDENTIAL_ENCRYPTION_KEY (both required) in .env
 cp .env.example .env
+python3 -c "import base64,os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())"
 
 # 2. Build and start all services
 docker compose up --build
@@ -36,12 +46,13 @@ Copy `.env.example` to `.env` and adjust as needed:
 
 ```
 POSTGRES_USER=iotui
-POSTGRES_PASSWORD=iotui_secret
+POSTGRES_PASSWORD=change-me
 POSTGRES_DB=iot_gateway_ui
+BIND_ADDRESS=127.0.0.1              # keep on localhost: the API has no auth
 BACKEND_PORT=8000
 FRONTEND_PORT=3000
 LOG_LEVEL=info
-CREDENTIAL_ENCRYPTION_KEY=          # Fernet key for encrypting secrets at rest in PostgreSQL
+CREDENTIAL_ENCRYPTION_KEY=          # required; Fernet key for encrypting secrets at rest in PostgreSQL
 ```
 
 Generate a Fernet key with:
@@ -52,19 +63,15 @@ python3 -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().
 
 ## Development Mode
 
-Use the override file to mount source directories and enable hot-reload:
-
-```bash
-docker compose -f docker-compose.yml -f docker-compose.override.yml up --build
-```
-
-This mounts `./backend` and `./frontend` into their respective containers so changes are reflected without rebuilding images.
+`docker-compose.override.yml` is gitignored, so you can keep local tweaks
+there, such as mounting `./backend` and `./frontend` for hot reload. Compose
+picks the file up automatically.
 
 ## Serial Port Access
 
 To push configurations to devices via the serial CLI, the backend container needs access to host serial devices (e.g. `/dev/ttyUSB0`, `/dev/ttyACM0`).
 
-The `docker-compose.yml` mounts `/dev` into the backend container. On Linux you may also need to add your user to the `dialout` group:
+Serial access is opt-in. Copy `docker-compose.override.yml.example` to `docker-compose.override.yml`, which mounts `/dev` into the backend container. Only do this on a development machine. On Linux you may also need to add your user to the `dialout` group:
 
 ```bash
 sudo usermod -aG dialout $USER

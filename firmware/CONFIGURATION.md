@@ -1,4 +1,4 @@
-# IoT Edge Gateway — Configuration Guide
+# SOLMU — Configuration Guide
 
 This document explains every knob you can turn at runtime — no recompile required.
 All configuration is expressed as a single JSON document stored in NVS flash.

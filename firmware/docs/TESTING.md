@@ -1,4 +1,4 @@
-# IoT Edge Gateway — Testing Guide
+# SOLMU — Testing Guide
 
 This document covers the two test layers in this repository: **unit/integration tests**
 and the **system test suite**.
