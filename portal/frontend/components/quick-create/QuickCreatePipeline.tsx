@@ -44,10 +44,10 @@ export function QuickCreatePipeline({ open, onOpenChange, existingIds, onCreated
     try {
       const pipeline: Pipeline = {
         id: trimmedId,
-        ingress: null,
+        ingress: undefined,
         stages: [],
         egress: [],
-        execution_mode: 'dedicated',
+        exec: 'dedicated',
       }
       await apiAddPipeline(pipeline)
       toast({ title: `Pipeline "${trimmedId}" created`, variant: 'default' })
