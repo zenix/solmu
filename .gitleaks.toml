@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Jari Timonen
+#
+# SPDX-License-Identifier: CC0-1.0
+
+# gitleaks configuration: the default rules, plus an allowlist of reviewed
+# false positives. Every entry below was checked by hand. Add new entries only
+# after confirming that the value is a placeholder or a synthetic test vector.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reviewed false positives"
+paths = [
+  # Upstream esp_wireguard demo (public example keys from trombik/esp_wireguard)
+  '''firmware/components/esp_wireguard/examples/.*''',
+  # Unit-test fixtures with fake PEM bodies ("MHQ...", "FakeKey")
+  '''firmware/components/gateway_egress/test/test_gcp_wif\.c''',
+  # System tests: curl calls with ${VARS} and dummy tokens against a test device
+  '''firmware/tests/system/.*\.sh''',
+  # e2e WireGuard keys are synthetic byte sequences (0x00.., 0x60.., 0xa0.., 0xe0..)
+  '''portal/e2e/tests/.*\.spec\.ts''',
+]
+regexes = [
+  # Documentation placeholders
+  '''eyJhbGciOiJFUzI1NiJ9\.\.\.''',
+  '''my_psk_string''',
+]
