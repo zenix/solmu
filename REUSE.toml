@@ -42,6 +42,7 @@ SPDX-License-Identifier = "CERN-OHL-P-2.0"
 # ---------------------------------------------------------------------------
 [[annotations]]
 path = [
+  "NOTICE",
   "**/package-lock.json",
   "firmware/dependencies.lock",
   "**/.gitignore",
@@ -88,3 +89,9 @@ path = "firmware/components/gateway_ingress/yxml/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2013-2014 Yoran Heling"
 SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = "Contributor Covenant contributors (https://www.contributor-covenant.org)"
+SPDX-License-Identifier = "CC-BY-4.0"
