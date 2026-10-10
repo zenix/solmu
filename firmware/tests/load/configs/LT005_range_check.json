@@ -1,0 +1,34 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt005",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/lt005/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "range_check",
+          "config": { "field": "value", "min": 0, "max": 100 }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/lt005/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "devices": [
+    {
+      "id": "temp_01",
+      "label": "Temperature sensor 1",
+      "tags": { "unit": "celsius", "zone": "warehouse" }
+    },
+    {
+      "id": "temp_02",
+      "label": "Temperature sensor 2",
+      "tags": { "unit": "celsius", "zone": "office" }
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "demo",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.hivemq.com",
+          "topic": "gw/demo/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "range_check",
+          "config": {
+            "field": "value",
+            "min": -9999,
+            "max": 9999
+          }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.hivemq.com",
+            "topic": "gw/demo/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

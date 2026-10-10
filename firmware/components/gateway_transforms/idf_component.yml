@@ -1,0 +1,3 @@
+## Optional dependency for TinyML transform (used when CONFIG_GATEWAY_TRANSFORMS_TINYML=y)
+dependencies:
+  espressif/esp-tflite-micro: "^1.3.5"

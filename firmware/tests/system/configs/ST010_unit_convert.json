@@ -1,0 +1,39 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st010",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st010/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "transform",
+          "name": "unit_convert",
+          "config": {
+            "field": "celsius",
+            "m": 1.8,
+            "b": 32,
+            "label": "fahrenheit"
+          }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st010/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

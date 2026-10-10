@@ -1,0 +1,40 @@
+{
+  "wireguard": {
+    "private_key": "$encrypt:dGVzdHByaXZhdGVrZXliYXNlNjRzdHJpbmdwYWQ=",
+    "address": "10.99.0.2",
+    "peer": {
+      "public_key": "dGVzdHB1YmxpY2tleWJhc2U2NHN0cmluZ3BhZA==",
+      "endpoint": "192.0.2.1:51820",
+      "allowed_ips": "10.99.0.0/24",
+      "persistent_keepalive": 25
+    },
+    "reconnect_interval_sec": 5,
+    "connect_timeout_sec": 10
+  },
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st076",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st076/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st076/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

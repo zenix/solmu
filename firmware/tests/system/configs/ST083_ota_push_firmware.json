@@ -1,0 +1,10 @@
+{
+  "ota_push": {
+    "enabled": true,
+    "https": false,
+    "port": 8081,
+    "firmware_uri": "/ota/firmware"
+  },
+  "devices": [],
+  "pipelines": []
+}

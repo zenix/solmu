@@ -1,0 +1,35 @@
+{
+  "devices": [
+    {
+      "id": "sensor_hmac",
+      "label": "HMAC-signed HTTP auth device"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "st032",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_listen",
+        "config": {
+          "port": 8082,
+          "uri": "/data",
+          "auth": {
+            "sensor_hmac": { "method": "psk", "psk_hex": "__PSK_HEX__" }
+          }
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st032/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

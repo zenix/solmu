@@ -1,0 +1,118 @@
+menu "IoT Edge Gateway Configuration"
+
+    menu "Wi-Fi"
+        config ESP_WIFI_SSID
+            string "WiFi SSID"
+            default ""
+            help
+                SSID of the Wi-Fi AP to connect to.
+
+        config ESP_WIFI_PASSWORD
+            string "WiFi Password"
+            default ""
+            help
+                Password for the Wi-Fi AP. Leave empty for open networks.
+    endmenu
+
+    menu "ATECC608C Secure Element"
+        config ATECC608C_I2C_SDA
+            int "I2C SDA GPIO"
+            default 6
+            help
+                GPIO pin for I2C SDA to ATECC608C.
+
+        config ATECC608C_I2C_SCL
+            int "I2C SCL GPIO"
+            default 7
+            help
+                GPIO pin for I2C SCL to ATECC608C.
+
+        config ATECC608C_I2C_ADDR
+            hex "I2C Address"
+            default 0x60
+            help
+                I2C address of ATECC608C (default 0x60).
+    endmenu
+
+    menu "Message Pool"
+        config MSG_PAYLOAD_MAX
+            int "Max payload size (bytes)"
+            default 512
+            help
+                Maximum payload size in each message envelope.
+
+        config MSG_POOL_SIZE
+            int "Pool size (number of envelopes)"
+            default 32
+            help
+                Number of pre-allocated message envelopes.
+
+        config BACKPRESSURE_MS
+            int "Backpressure timeout (ms)"
+            default 500
+            help
+                Milliseconds to block on QoS 1 alloc when pool is full.
+    endmenu
+
+    menu "Pipelines"
+        config MAX_PIPELINES
+            int "Max pipelines"
+            default 8
+
+        config MAX_STAGES_PER_PIPELINE
+            int "Max stages per pipeline"
+            default 8
+
+        config MAX_EGRESS_PER_PIPELINE
+            int "Max egress targets per pipeline"
+            default 4
+    endmenu
+
+    menu "Device Registry"
+        config DEVICE_REGISTRY_MAX
+            int "Max registered devices"
+            default 32
+
+        config DLQ_SIZE
+            int "Dead-letter queue capacity"
+            default 16
+    endmenu
+
+    menu "BLE Ingress"
+        config GATEWAY_INGRESS_BLE
+            bool "Enable BLE scan ingress"
+            default n
+            help
+                Build the ble_scan ingress module (requires NimBLE).
+                Adds ~100 KB to firmware for the NimBLE observer stack.
+
+        config BLE_SCAN_MAX_DEVICES
+            int "Max BLE device mappings"
+            default 16
+            depends on GATEWAY_INGRESS_BLE
+            help
+                Maximum number of MAC-to-device_id mappings in a
+                ble_scan ingress config.
+    endmenu
+
+    menu "OTA"
+        config IOTGW_OTA_BROKER_URI
+            string "Default OTA broker URI"
+            default ""
+            help
+                MQTT broker URI for OTA services (config, model, firmware).
+                Set to your local broker, e.g. "mqtt://192.168.1.100:1883".
+                Leave empty to disable OTA in factory defaults (can still
+                be enabled via NVS user/OTA config overlay).
+    endmenu
+
+    menu "Transforms"
+        config GATEWAY_TRANSFORMS_TINYML
+            bool "Enable TinyML inference transform"
+            default n
+            help
+                Build the tinyml_inference transform stage (requires esp-tflite-micro).
+                Allocates Tensor Arena in init; ensure sufficient free heap for your model.
+    endmenu
+
+endmenu

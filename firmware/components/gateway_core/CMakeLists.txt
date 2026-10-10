@@ -1,0 +1,19 @@
+idf_component_register(
+    SRCS
+        "message.c"
+        "module_registry.c"
+        "device_registry.c"
+        "pipeline_router.c"
+        "config_manager.c"
+        "dead_letter.c"
+    INCLUDE_DIRS "include"
+    REQUIRES
+        freertos
+        esp_common
+        nvs_flash
+        json
+        log
+    PRIV_REQUIRES
+        gateway_security
+        gateway_crypto
+)

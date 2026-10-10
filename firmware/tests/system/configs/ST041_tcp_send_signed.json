@@ -1,0 +1,33 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st041",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st041/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "transform",
+          "name": "sign_payload",
+          "config": {}
+        }
+      ],
+      "egress": [
+        {
+          "type": "tcp_send",
+          "config": {
+            "host": "10.0.0.1",
+            "port": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "_description": "JLCPCB rotation corrections for CPL export. jlcpcb_offset is added to kicad_rotation to get the correct JLCPCB rotation. Update jlcpcb_offset after verifying in JLCPCB placement preview.",
+  "_usage": "When generating jlcpcb_cpl.csv, read this file and apply: final_rotation = (kicad_rotation + jlcpcb_offset) % 360",
+  "components": {
+    "C1": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "10uF"
+    },
+    "C2": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF"
+    },
+    "C4": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "1uF VBUS_RAW filter"
+    },
+    "C3": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF"
+    },
+    "C5": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "10uF"
+    },
+    "C6": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "10uF"
+    },
+    "C7": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF"
+    },
+    "C8": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 90.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF TS/MR filter"
+    },
+    "C9": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF"
+    },
+    "C10": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "22uF"
+    },
+    "C11": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF"
+    },
+    "C12": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "1uF"
+    },
+    "C13": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "100nF"
+    },
+    "C14": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "1uF"
+    },
+    "C15": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "1uF"
+    },
+    "C16": {
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "10uF"
+    },
+    "D1": {
+      "footprint": "LED_SMD:LED_0402_1005Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "LED"
+    },
+    "FB1": {
+      "footprint": "Inductor_SMD:L_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "FerriteBead"
+    },
+    "H1": {
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad_Via",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "MountingHole_Pad"
+    },
+    "H2": {
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad_Via",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "MountingHole_Pad"
+    },
+    "H3": {
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad_Via",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "MountingHole_Pad"
+    },
+    "H4": {
+      "footprint": "MountingHole:MountingHole_2.2mm_M2_Pad_Via",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "MountingHole_Pad"
+    },
+    "J1": {
+      "footprint": "Connector_JST:JST_PH_S2B-PH-K_1x02_P2.00mm_Horizontal",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 180,
+      "comment": "Conn_01x02_Pin"
+    },
+    "J2": {
+      "footprint": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "Conn_01x04"
+    },
+    "J3": {
+      "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "USB_C_Receptacle_USB2.0_16P"
+    },
+    "J4": {
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 270,
+      "comment": "Conn_01x04_Pin"
+    },
+    "R1": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "33R"
+    },
+    "R2": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "33R"
+    },
+    "R3": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "5.1k"
+    },
+    "R4": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "5.1k"
+    },
+    "R5": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "10k"
+    },
+    "R6": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "470R"
+    },
+    "R7": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "18k"
+    },
+    "R8": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "4.7k"
+    },
+    "R9": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "4.7k"
+    },
+    "R10": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "10k"
+    },
+    "R11": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "10k"
+    },
+    "R12": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "470R"
+    },
+    "R13": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "470R"
+    },
+    "R14": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "1k"
+    },
+    "R15": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 180.0,
+      "jlcpcb_offset": 0,
+      "comment": "3.3k"
+    },
+    "R16": {
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "10k"
+    },
+    "SW1": {
+      "footprint": "Button_Switch_SMD:SW_SPST_PTS810",
+      "kicad_rotation": 90.0,
+      "jlcpcb_offset": 0,
+      "comment": "SW_Push"
+    },
+    "SW2": {
+      "footprint": "Button_Switch_SMD:SW_SPST_PTS810",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "SW_Push"
+    },
+    "TP1": {
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "TestPoint"
+    },
+    "TP2": {
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "TestPoint"
+    },
+    "TP3": {
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "TestPoint"
+    },
+    "TP4": {
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "TestPoint"
+    },
+    "TP5": {
+      "footprint": "TestPoint:TestPoint_Pad_1.0x1.0mm",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "TestPoint"
+    },
+    "U1": {
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "kicad_rotation": 90.0,
+      "jlcpcb_offset": -90,
+      "comment": "USBLC6-2SC6"
+    },
+    "U2": {
+      "footprint": "BQ25185DLHR:IC_BQ25185DLHR",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": -90,
+      "comment": "BQ25185DLHR"
+    },
+    "U3": {
+      "footprint": "ESP32-C6-WROOM-1U-N8:MOD28_ESP32-C6-WROOM-1U_EXP",
+      "kicad_rotation": 0.0,
+      "jlcpcb_offset": 0,
+      "comment": "ESP32-C6-WROOM-1U-N8"
+    },
+    "U4": {
+      "footprint": "footprints:AP2112R5-3.3TRG1_DIO",
+      "kicad_rotation": 90.0,
+      "jlcpcb_offset": -90,
+      "comment": "AP2112R5-3.3TRG1"
+    },
+    "U6": {
+      "footprint": "Package_DFN_QFN:DFN-8-1EP_3x2mm_P0.5mm_EP1.3x1.5mm",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": 0,
+      "comment": "ATECC608B-MAHDA-S"
+    },
+    "U7": {
+      "footprint": "MAX17048G_T10:SON50P200X200X80-9N",
+      "kicad_rotation": -90.0,
+      "jlcpcb_offset": -90,
+      "comment": "MAX17048G_T10"
+    }
+  }
+}

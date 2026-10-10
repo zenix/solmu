@@ -1,0 +1,23 @@
+{
+  "name": "iotgw-config-ui-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end integration tests for IoT Gateway Config UI",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test tests/smoke/",
+    "test:tier1": "playwright test tests/tier1-full-ui/",
+    "test:tier2": "playwright test tests/tier2-api-push/",
+    "test:ota": "playwright test --grep @ota",
+    "report": "playwright show-report",
+    "docker:smoke": "docker compose -f ../docker-compose.yml -f ../docker-compose.e2e.yml run --rm e2e-smoke",
+    "docker:test": "docker compose -f ../docker-compose.yml -f ../docker-compose.e2e.yml run --rm e2e",
+    "docker:build": "docker compose -f ../docker-compose.yml -f ../docker-compose.e2e.yml build e2e e2e-smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49",
+    "mqtt": "^5.10",
+    "typescript": "^5.5",
+    "@types/node": "^22"
+  }
+}

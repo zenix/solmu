@@ -1,0 +1,26 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st036",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st036/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "http_send",
+          "config": {
+            "url": "http://10.0.0.1:8090/data"
+          }
+        }
+      ]
+    }
+  ]
+}

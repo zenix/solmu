@@ -1,0 +1,113 @@
+# System test firmware — sdkconfig defaults
+# Broker/service addresses in NVS configs use 10.0.0.1 as a placeholder;
+# common.sh substitutes the actual HOST_IP at test time.
+
+# ---------- Target ----------
+CONFIG_IDF_TARGET="esp32c6"
+
+# ---------- Flash ----------
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="8MB"
+
+# ---------- Application tunables ----------
+CONFIG_MSG_PAYLOAD_MAX=512
+CONFIG_MSG_POOL_SIZE=32
+CONFIG_BACKPRESSURE_MS=500
+CONFIG_DLQ_SIZE=16
+CONFIG_DEVICE_REGISTRY_MAX=32
+CONFIG_MAX_PIPELINES=8
+CONFIG_MAX_STAGES_PER_PIPELINE=8
+CONFIG_MAX_EGRESS_PER_PIPELINE=4
+
+# ---------- FreeRTOS ----------
+CONFIG_FREERTOS_HZ=1000
+CONFIG_FREERTOS_TIMER_TASK_STACK_DEPTH=3072
+
+# ---------- Wi-Fi ----------
+CONFIG_ESP_WIFI_SSID=""
+CONFIG_ESP_WIFI_PASSWORD=""
+
+# ---------- NVS ----------
+# NVS encryption disabled
+# CONFIG_NVS_ENCRYPTION is not set
+
+# ---------- mbedTLS ----------
+CONFIG_MBEDTLS_HARDWARE_AES=y
+CONFIG_MBEDTLS_HARDWARE_SHA=y
+CONFIG_MBEDTLS_SSL_MAX_CONTENT_LEN=4096
+CONFIG_MBEDTLS_ASYMMETRIC_CONTENT_LEN=y
+CONFIG_MBEDTLS_SSL_IN_CONTENT_LEN=4096
+CONFIG_MBEDTLS_SSL_OUT_CONTENT_LEN=2048
+
+# ---------- MQTT ----------
+CONFIG_MQTT_BUFFER_SIZE=4096
+CONFIG_MQTT_TASK_STACK_SIZE=4096
+
+# ---------- HTTP Client ----------
+CONFIG_ESP_HTTP_CLIENT_ENABLE_HTTPS=y
+
+# ---------- Partition table (shared with main app) ----------
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="../partitions.csv"
+
+# ---------- Watchdog ----------
+# Disable watchdog
+# CONFIG_ESP_TASK_WDT_EN is not set
+
+# ---------- Brownout Detector ----------
+# Level 3 (~2.55V) is less sensitive than the default level 7 (2.80V),
+# tolerating brief voltage dips during WiFi TX current spikes.
+CONFIG_ESP_BROWNOUT_DET=y
+CONFIG_ESP_BROWNOUT_DET_LVL_SEL_3=y
+CONFIG_ESP_BROWNOUT_DET_LVL=3
+
+# ---------- Logging ----------
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+CONFIG_LOG_MAXIMUM_LEVEL_DEBUG=y
+CONFIG_LOG_COLORS=n
+
+# ---------- ATECC608B Secure Element ----------
+CONFIG_ATECC608C_I2C_SDA=6
+CONFIG_ATECC608C_I2C_SCL=7
+CONFIG_ATECC608C_I2C_ADDR=0x60
+
+# ---------- CryptoAuthLib I2C HAL ----------
+CONFIG_ATECC608A_TCUSTOM=y
+CONFIG_ATCA_MBEDTLS_ECDSA=y
+CONFIG_ATCA_I2C_SDA_PIN=6
+CONFIG_ATCA_I2C_SCL_PIN=7
+
+# ---------- Console ----------
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# ---------- Credential encryption ----------
+# Allow crypto_store to function without real ATECC hardware (dev/CI fallback).
+# On real hardware the ATECC is used regardless of this setting.
+CONFIG_CRYPTO_STORE_DEV_MODE_FALLBACK=y
+
+# ---------- BLE (NimBLE) — for ST064 ----------
+CONFIG_GATEWAY_INGRESS_BLE=y
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=y
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=n
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=0
+CONFIG_BT_NIMBLE_MAX_BONDS=0
+CONFIG_BT_NIMBLE_MAX_CCCDS=0
+CONFIG_BT_NIMBLE_TASK_STACK_SIZE=4096
+CONFIG_BT_NIMBLE_SM_LEGACY=n
+CONFIG_BT_NIMBLE_SM_SC=n
+# Reduce NimBLE memory — observer-only mode needs minimal buffers.
+# Default MSYS 24×128+24×320 = 10752 bytes → 8×128+8×320 = 3584 bytes.
+CONFIG_BT_NIMBLE_MSYS_1_BLOCK_COUNT=8
+CONFIG_BT_NIMBLE_MSYS_1_BLOCK_SIZE=128
+CONFIG_BT_NIMBLE_MSYS_2_BLOCK_COUNT=8
+CONFIG_BT_NIMBLE_MSYS_2_BLOCK_SIZE=320
+# Reduce BLE adv report buffer from 100 to 20 (saves ~5KB heap)
+CONFIG_BT_CTRL_BLE_ADV_REPORT_FLOW_CTRL_NUM=20
+
+# ---------- Transforms (for ST020) ----------
+CONFIG_GATEWAY_TRANSFORMS_TINYML=y
+CONFIG_ESP_HTTPS_OTA_ALLOW_HTTP=y

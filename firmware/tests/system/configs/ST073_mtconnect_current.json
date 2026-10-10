@@ -1,0 +1,30 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st073",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mtconnect",
+        "config": {
+          "base_url": "http://10.0.0.1:8080",
+          "mode": "current",
+          "interval_ms": 2000,
+          "device_id": "MockDevice",
+          "data_items": ["SpindleSpeed"]
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st073/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

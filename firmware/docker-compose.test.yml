@@ -1,0 +1,87 @@
+# docker-compose.test.yml — Test infrastructure for IoT Edge Gateway system/load tests.
+#
+# Usage:
+#   # Linux (host networking, direct device passthrough):
+#   HOST_DEVICE_PORT=/dev/ttyACM0 CONTAINER_DEVICE_PORT=/dev/ttyACM0 \
+#     HOST_IP=192.168.1.100 docker compose -f docker-compose.test.yml run --rm runner bash
+#
+#   # macOS (bridge networking, RFC 2217 serial proxy — see run_system_tests_docker.sh):
+#   HOST_IP=192.168.1.100 CONTAINER_DEVICE_PORT=rfc2217://host.docker.internal:54321 \
+#     docker compose -f docker-compose.test.yml -f docker-compose.test.macos.yml run --rm runner bash
+#
+# Normally invoked by run_system_tests_docker.sh / run_load_tests_docker.sh.
+#
+# HOST_IP must be set to the host's LAN IP so the ESP32 device on Wi-Fi can
+# reach services started inside the runner container.
+# CONTAINER_DEVICE_PORT is the serial port as seen from inside the container:
+#   Linux: /dev/ttyACM0 (or /dev/ttyUSB0)
+#   macOS: rfc2217://host.docker.internal:54321 (RFC 2217 via esp_rfc2217_server.py)
+# HOST_DEVICE_PORT is the raw device path on the host used for the devices: mapping:
+#   Linux: same as DEVICE_PORT
+#   macOS: /dev/null (passthrough not needed; RFC 2217 used instead)
+
+services:
+
+  # Optional standalone MQTT broker (opt-in via --profile compose-broker).
+  # Tests normally start their own broker via start_mqtt_broker() in common.sh.
+  # Use this profile if you want a persistent broker independent of the runner.
+  mosquitto:
+    image: eclipse-mosquitto:2
+    profiles:
+      - compose-broker
+    restart: "no"
+    ports:
+      - "1883:1883"
+      - "8883:8883"
+    volumes:
+      - ./tests/system/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+  # Test runner — all Linux test tooling (mosquitto-clients, socat, openssl,
+  # python3, paho-mqtt, nvs_partition_gen.py, esptool, wireguard-tools, docker CLI).
+  # Project is bind-mounted at /project.  docker.sock is mounted for tests that
+  # launch peer containers (wireguard_helpers.sh, influxdb_helpers.sh).
+  runner:
+    build:
+      context: .
+      dockerfile: tests/runner.Dockerfile
+    volumes:
+      - ./:/project
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - HOST_IP=${HOST_IP:-127.0.0.1}
+      - DEVICE_PORT=${CONTAINER_DEVICE_PORT:-}
+      - MQTT_PORT=${MQTT_PORT:-1883}
+      - MQTT_HOST=${HOST_IP:-127.0.0.1}
+      - HTTP_SERVER_PORT=${HTTP_SERVER_PORT:-8080}
+      - TCP_LISTENER_PORT=${TCP_LISTENER_PORT:-9001}
+      - DEBUG=${DEBUG:-0}
+      - RUN_MODE=${RUN_MODE:-flash}
+      - SKIP_BUILD=1
+      - DEVICE_SHORTNAME=${DEVICE_SHORTNAME:-default}
+    network_mode: host
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    working_dir: /project
+
+  # InfluxDB for egress integration tests (opt-in via --profile influxdb).
+  # influxdb_helpers.sh launches this via docker run instead; this service is
+  # provided as an alternative for persistent/manual test sessions.
+  influxdb:
+    image: influxdb:2
+    profiles:
+      - influxdb
+    ports:
+      - "8086:8086"
+    environment:
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminpassword
+      - DOCKER_INFLUXDB_INIT_ORG=testorg
+      - DOCKER_INFLUXDB_INIT_BUCKET=testbucket
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=testtoken
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:

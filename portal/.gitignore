@@ -1,0 +1,43 @@
+# ─── Environment ─────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Frontend (Next.js / Node) ───────────────────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/.npm/
+frontend/.turbo/
+frontend/next-env.d.ts
+
+# ─── Backend (Python / FastAPI) ──────────────────────────────────────────────
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.py[cod]
+backend/.venv/
+backend/venv/
+backend/.pytest_cache/
+backend/.coverage
+backend/htmlcov/
+backend/dist/
+backend/build/
+backend/*.egg-info/
+
+# ─── Docker local overrides ──────────────────────────────────────────────────
+docker-compose.override.yml
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+
+# ─── Test artifacts ──────────────────────────────────────────────────────────
+test-results/
+
+# ─── TypeScript build info ───────────────────────────────────────────────────
+frontend/tsconfig.tsbuildinfo
+
+# ─── OS ──────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

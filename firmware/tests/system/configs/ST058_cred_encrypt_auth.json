@@ -1,0 +1,29 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st058",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st058/in",
+          "qos": 0,
+          "username": "gwuser",
+          "password": "$encrypt:gwpass123"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "https_post",
+          "config": {
+            "url": "http://10.0.0.1:8093/data",
+            "auth_header": "$encrypt:Bearer test_token_58"
+          }
+        }
+      ]
+    }
+  ]
+}

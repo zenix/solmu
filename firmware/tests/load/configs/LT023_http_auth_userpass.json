@@ -1,0 +1,35 @@
+{
+  "devices": [
+    {
+      "id": "loadtest",
+      "label": "HTTP userpass load test device"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "lt023",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_listen",
+        "config": {
+          "port": 8080,
+          "uri": "/data",
+          "auth": {
+            "loadtest": { "method": "userpass", "username": "loadtest", "password": "loadpass" }
+          }
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/lt023/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

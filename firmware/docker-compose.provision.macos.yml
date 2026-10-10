@@ -1,0 +1,15 @@
+# docker-compose.provision.macos.yml — macOS networking override for the provision stack.
+#
+# Docker Desktop on macOS does not support network_mode: host (containers run
+# inside a Linux VM and cannot bind to the Mac's network interface directly).
+# This overlay switches to bridge networking and adds host.docker.internal so
+# the container can reach the RFC 2217 serial proxy running on the Mac host.
+#
+# Usage (called automatically by run_provision_docker.sh on Darwin):
+#   docker compose -f docker-compose.provision.yml -f docker-compose.provision.macos.yml ...
+
+services:
+  provision:
+    network_mode: bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,40 @@
+{
+  "devices": [
+    {"id": "__RUUVI_DEVICE_ID__", "label": "Test RuuviTag", "hw_addr": "__RUUVI_MAC__", "tags": {"test": "st064"}}
+  ],
+  "pipelines": [
+    {
+      "id": "st064",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "ble_scan",
+        "config": {
+          "scan_interval_ms": 100,
+          "scan_window_ms": 50,
+          "scan_duration_ms": 0,
+          "active_scan": false,
+          "filter_duplicates": true,
+          "min_rssi": -90,
+          "manufacturer_ids": [1177]
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "range_check",
+          "config": {"field": "temperature", "min": -40, "max": 85}
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://__HOST_IP__:1883",
+            "topic": "gw/st064/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "devices": [
+    {
+      "id": "dev_allowed",
+      "label": "Allowed device",
+      "tags": { "zone": "A" }
+    },
+    {
+      "id": "dev_other",
+      "label": "Other registered device",
+      "tags": { "zone": "B" }
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "st008",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st008/dev/#",
+          "qos": 0,
+          "auth": {
+            "dev_allowed": { "method": "none" },
+            "dev_other": { "method": "none" }
+          }
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "device_filter",
+          "config": {
+            "device_ids": ["dev_allowed"]
+          }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st008/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

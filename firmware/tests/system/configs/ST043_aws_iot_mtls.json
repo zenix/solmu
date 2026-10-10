@@ -1,0 +1,30 @@
+{
+  "pipelines": [
+    {
+      "id": "st043",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st043/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "aws_iot",
+          "config": {
+            "endpoint": "10.0.0.1",
+            "thing_name": "test-device",
+            "topic_prefix": "gw/st043",
+            "include_device_id": false,
+            "ca_cert_pem": "__MOCK_CA_PEM__",
+            "client_key_pem": ""
+          }
+        }
+      ]
+    }
+  ]
+}

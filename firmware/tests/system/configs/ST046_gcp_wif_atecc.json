@@ -1,0 +1,32 @@
+{
+  "pipelines": [
+    {
+      "id": "st046",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st046/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "gcp_wif",
+          "config": {
+            "audience": "//iam.googleapis.com/projects/123456/locations/global/workloadIdentityPools/test-pool/providers/test-x509",
+            "service_account_email": "test@test-project.iam.gserviceaccount.com",
+            "cloud_run_url": "https://10.0.0.1:8445/ingest",
+            "sts_url": "https://10.0.0.1:8445/v1/token",
+            "iam_base_url": "https://10.0.0.1:8445/v1/projects/-/serviceAccounts/",
+            "client_key_pem": "",
+            "client_cert_pem": "",
+            "ca_cert_pem": "__MOCK_CA_PEM__"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt002",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_listen",
+        "config": {
+          "port": 8080,
+          "uri": "/data"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/lt002/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

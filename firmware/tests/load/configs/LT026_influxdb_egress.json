@@ -1,0 +1,31 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt026",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/lt026/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "influxdb_send",
+          "config": {
+            "url": "http://10.0.0.1:8086/api/v2/write?org=iotgw-test&bucket=iotgw",
+            "token": "__INFLUXDB_TOKEN__",
+            "measurement": "loadtest",
+            "tag_fields": ["seq"],
+            "batch_count": 10,
+            "batch_ms": 2000
+          }
+        }
+      ]
+    }
+  ]
+}

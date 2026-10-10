@@ -1,0 +1,47 @@
+# docker-compose.test.macos.yml — macOS override for the test stack.
+#
+# Docker Desktop on macOS does not support network_mode: host (containers run
+# inside a Linux VM and cannot bind to the Mac's LAN interface directly).
+# This overlay switches the runner to bridge networking and publishes the full
+# port set so the ESP32 on the local Wi-Fi LAN can reach test services via the
+# Mac's LAN IP (HOST_IP).
+#
+# Usage (called automatically by run_system_tests_docker.sh on Darwin):
+#   docker compose -f docker-compose.test.yml -f docker-compose.test.macos.yml ...
+#
+# extra_hosts adds host.docker.internal so the container can reach the
+# RFC 2217 serial proxy running on the Mac host.
+
+services:
+  runner:
+    network_mode: bridge
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      # MQTT broker (plain + TLS + auth-enabled)
+      - "1883:1883"
+      - "8883:8883"
+      - "1884:1884"
+      # HTTP server (http_pull ingress + auth server)
+      - "8080:8080"
+      - "8081:8081"
+      - "8082:8082"
+      - "8085:8085"
+      # TCP listener (tcp_send egress)
+      - "9001:9001"
+      # HTTP POST receivers (http_post egress tests)
+      - "8090:8090"
+      - "8091:8091"
+      - "8092:8092"
+      - "8093:8093"
+      - "8888:8888"
+      # Cloud mock servers (AWS / Azure / GCP)
+      - "8443:8443"
+      - "8444:8444"
+      - "8445:8445"
+      - "8446:8446"
+      # InfluxDB (managed by influxdb_helpers.sh via docker run — published by
+      # that peer container, not by the runner; listed here for documentation)
+      # - "8086:8086"
+      # WireGuard listen port (managed by wireguard_helpers.sh via docker run)
+      # UDP: published by the WG peer container, not the runner

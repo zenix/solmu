@@ -1,0 +1,29 @@
+{
+  "ota_broker": "mqtt://broker.emqx.io:1883",
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st050",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st050/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st050/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

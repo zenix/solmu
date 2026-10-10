@@ -1,0 +1,35 @@
+{
+  "devices": [
+    {
+      "id": "sensor_b",
+      "label": "Basic auth test device (PSK)"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "st025",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_listen",
+        "config": {
+          "port": 8082,
+          "uri": "/data",
+          "auth": {
+            "sensor_b": { "method": "psk", "psk": "$encrypt:secret_psk_b" }
+          }
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st025/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

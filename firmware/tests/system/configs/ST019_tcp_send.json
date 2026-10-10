@@ -1,0 +1,27 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st019",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st019/in",
+          "qos": 0
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "tcp_send",
+          "config": {
+            "host": "10.0.0.1",
+            "port": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

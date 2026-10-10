@@ -1,0 +1,27 @@
+{
+  "pipelines": [{
+    "id": "enc_cred",
+    "exec": "dedicated",
+    "ingress": {
+      "type": "mqtt_sub",
+      "config": {
+        "broker": "mqtt://broker.emqx.io:1883",
+        "topic": "test/encrypt/in",
+        "qos": 1,
+        "auth": [{
+          "device_id": "*",
+          "method": "psk",
+          "psk": "$encrypt:test_psk_secret_123"
+        }]
+      }
+    },
+    "stages": [],
+    "egress": [{
+      "type": "https_post",
+      "config": {
+        "url": "http://10.0.0.1:8888/ingest",
+        "auth_header": "$encrypt:Bearer test_token_xyz"
+      }
+    }]
+  }]
+}

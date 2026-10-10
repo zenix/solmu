@@ -1,0 +1,1 @@
+source ~/.espressif/v5.5.3/esp-idf/export.sh && idf.py menuconfig 

@@ -1,0 +1,25 @@
+idf_component_register(
+    SRCS
+        "brownout_diag.c"
+        "diag_reporter.c"
+        "serial_cli.c"
+    INCLUDE_DIRS "include"
+    REQUIRES
+        freertos
+        esp_common
+        esp_hw_support
+        esp_timer
+        esp_wifi
+        log
+        json
+        console
+        vfs
+        driver
+        gateway_core
+        gateway_crypto
+        gateway_provisioning
+        gateway_security
+        gateway_vpn
+        gateway_battery
+        mbedtls
+)

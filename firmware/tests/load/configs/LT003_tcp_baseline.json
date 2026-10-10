@@ -1,0 +1,25 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt003",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "tcp_listen",
+        "config": {
+          "port": 9000
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "tcp_send",
+          "config": {
+            "host": "10.0.0.1",
+            "port": 9001
+          }
+        }
+      ]
+    }
+  ]
+}

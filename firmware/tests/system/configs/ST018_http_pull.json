@@ -1,0 +1,28 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st018",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_pull",
+        "config": {
+          "url": "http://10.0.0.1:8080/data.json",
+          "interval_ms": 2000,
+          "method": "GET"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st018/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

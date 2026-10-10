@@ -1,0 +1,37 @@
+services:
+  influxdb:
+    image: influxdb:2.7-alpine
+    container_name: iotgw-influxdb
+    ports:
+      - "0.0.0.0:8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: adminpass123
+      DOCKER_INFLUXDB_INIT_ORG: iotgw
+      DOCKER_INFLUXDB_INIT_BUCKET: iotgw
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: iotgw-dev-token
+    volumes:
+      - influxdb-data:/var/lib/influxdb2
+      - influxdb-config:/etc/influxdb2
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: iotgw-grafana
+    ports:
+      - "0.0.0.0:3001:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./provisioning:/etc/grafana/provisioning
+    depends_on:
+      - influxdb
+    restart: unless-stopped
+
+volumes:
+  influxdb-data:
+  influxdb-config:
+  grafana-data:

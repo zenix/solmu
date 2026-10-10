@@ -1,0 +1,29 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st055",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_pull",
+        "config": {
+          "url": "http://10.0.0.1:8080/data.json",
+          "interval_ms": 2000,
+          "method": "GET",
+          "auth_header": "$encrypt:Bearer pull_token_55"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st055/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

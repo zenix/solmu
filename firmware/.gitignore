@@ -1,0 +1,56 @@
+# ESP-IDF build output
+build/
+sdkconfig
+__pycache__/
+sdkconfig.old
+sdkconfig.defaults.local
+
+# ESP-IDF managed components
+managed_components/
+dependencies.lock
+
+# Python virtual environments (ESP-IDF toolchain)
+.venv/
+
+# IDE / editor
+.vscode/settings.json
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+.vscode/ipch/
+.idea/
+*.swp
+*.swo
+*~
+
+# System test runtime artefacts (NVS images, serial logs)
+.systest_tmp/
+.unittest_tmp/
+.wifi_nvs_tmp/
+.load_results/
+test_reports/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets / credentials (never commit these)
+secrets.json
+credentials.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+.cursor/mcp.json
+
+# ATECC608B provisioning key material (device-specific, never commit)
+# Per-device credential directories — ignore secrets but track hardware config
+tests/system/devices/**
+!tests/system/devices/*/
+!tests/system/devices/*/.device_config
+# Shared mock CA (test-infra, signs all device slot-8 certs)
+tests/system/.mock_ca.*
+tests/system/scripts/out/
+
+# OTA signing private key (ECDSA P-256)
+.ota_sign_privkey

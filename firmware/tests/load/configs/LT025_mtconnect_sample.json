@@ -1,0 +1,30 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt025",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mtconnect",
+        "config": {
+          "base_url": "http://10.0.0.1:8080",
+          "mode": "sample",
+          "interval_ms": 500,
+          "device_id": "MockDevice",
+          "sample_count": 100
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/lt025/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

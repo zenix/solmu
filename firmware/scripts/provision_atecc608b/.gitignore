@@ -1,0 +1,2 @@
+# Generated certificates and CA keys — never commit these
+certs/

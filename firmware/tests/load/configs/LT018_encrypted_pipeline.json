@@ -1,0 +1,35 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "encrypted_load_test",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "load/encrypt/in",
+          "qos": 0,
+          "auth": [
+            {
+              "device_id": "*",
+              "method": "psk",
+              "psk": "$encrypt:load_test_psk"
+            }
+          ]
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "load/encrypt/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

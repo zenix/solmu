@@ -1,0 +1,33 @@
+# docker-compose.provision.yml — ATECC608B provisioning in Docker.
+#
+# Runs provisioning steps inside the official ESP-IDF container so no local
+# IDF install is needed on the host.
+#
+# Usage (via wrapper — handles platform differences automatically):
+#   ./run_provision_docker.sh <step>           # flash + monitor step 1-7
+#   ./run_provision_docker.sh generate-cert    # generate device certificate
+#   ./run_provision_docker.sh print-info       # read chip info via secure_cert_mfg.py
+#
+# Direct usage (advanced, Linux only — on macOS use run_provision_docker.sh):
+#   DEVICE_PORT=/dev/ttyACM0 docker compose -f docker-compose.provision.yml \
+#     run --rm provision bash scripts/provision_atecc608b/flash_step.sh 1
+#
+# Architecture:
+#   Linux:  Serial device is bind-mounted into the container; full build+flash+monitor runs inside.
+#   macOS:  Docker Desktop cannot pass USB serial into containers; run_provision_docker.sh builds
+#           inside Docker then flashes and monitors on the host via esptool.py / miniterm.
+
+services:
+  provision:
+    image: espressif/idf:v5.5.3
+    volumes:
+      - ./:/project
+    environment:
+      - DEVICE_PORT=${DEVICE_PORT:-}
+      - IDF_CCACHE_ENABLE=1
+      - HOME=/tmp
+      - IDF_GIT_SAFE_DIR=/project
+    working_dir: /project
+    network_mode: host
+    stdin_open: true
+    tty: true

@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package iot_gateway;
+
+message SensorReading {
+    string device_id = 1;
+    string topic = 2;
+    double value = 3;
+    string unit = 4;
+    uint32 timestamp_ms = 5;
+    map<string, string> tags = 6;
+}
+
+message GatewayTelemetry {
+    uint32 uptime_ms = 1;
+    uint32 free_heap = 2;
+    uint32 min_heap = 3;
+    int32 wifi_rssi = 4;
+    uint32 msg_processed = 5;
+    uint32 dlq_count = 6;
+    uint32 pool_available = 7;
+}

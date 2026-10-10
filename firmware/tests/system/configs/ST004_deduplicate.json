@@ -1,0 +1,36 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st004",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st004/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "deduplicate",
+          "config": {
+            "window_ms": 60000
+          }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st004/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

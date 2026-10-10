@@ -1,0 +1,57 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st014",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st014/in",
+          "qos": 0
+        }
+      },
+      "stages": [
+        {
+          "type": "filter",
+          "name": "range_check",
+          "config": {
+            "field": "value",
+            "min": 0,
+            "max": 200
+          }
+        },
+        {
+          "type": "transform",
+          "name": "unit_convert",
+          "config": {
+            "field": "value",
+            "m": 0.5,
+            "b": 0,
+            "label": "half"
+          }
+        },
+        {
+          "type": "transform",
+          "name": "json_map",
+          "config": {
+            "mappings": [
+              { "from": "half", "to": "reading" }
+            ]
+          }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st014/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

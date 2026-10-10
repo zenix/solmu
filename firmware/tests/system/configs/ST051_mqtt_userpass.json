@@ -1,0 +1,32 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st051",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st051/in",
+          "qos": 0,
+          "username": "gwuser",
+          "password": "$encrypt:gwpass123"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st051/out",
+            "qos": 0,
+            "username": "gwuser",
+            "password": "$encrypt:gwpass123"
+          }
+        }
+      ]
+    }
+  ]
+}

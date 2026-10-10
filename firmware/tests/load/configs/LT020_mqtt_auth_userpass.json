@@ -1,0 +1,32 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt020",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/lt020/in",
+          "qos": 0,
+          "username": "loaduser",
+          "password": "loadpass"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/lt020/out",
+            "qos": 0,
+            "username": "loaduser",
+            "password": "loadpass"
+          }
+        }
+      ]
+    }
+  ]
+}

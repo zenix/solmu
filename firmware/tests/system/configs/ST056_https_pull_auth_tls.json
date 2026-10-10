@@ -1,0 +1,30 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st056",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "https_pull",
+        "config": {
+          "url": "https://10.0.0.1:8446/data.json",
+          "interval_ms": 2000,
+          "method": "GET",
+          "auth_header": "$encrypt:Bearer pull_token_56",
+          "ca_cert_pem": "__MOCK_CA_PEM__"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st056/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st052",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtts://broker.emqx.io:8883",
+          "topic": "gw/st052/in",
+          "qos": 0,
+          "ca_cert_pem": "__MOCK_CA_PEM__"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtts://broker.emqx.io:8883",
+            "topic": "gw/st052/out",
+            "qos": 0,
+            "ca_cert_pem": "__MOCK_CA_PEM__"
+          }
+        }
+      ]
+    }
+  ]
+}

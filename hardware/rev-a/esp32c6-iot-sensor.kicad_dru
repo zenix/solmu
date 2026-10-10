@@ -1,0 +1,55 @@
+;; ═══════════════════════════════════════════════════════════════
+;; ESP32-C6 IoT Sensor Node - Custom DRC Rules
+;; Compatible with JLCPCB manufacturing capabilities
+;; ═══════════════════════════════════════════════════════════════
+
+;; JLCPCB 2-layer standard capabilities:
+;;   Min trace width:    0.127mm (5mil), recommended 0.15mm (6mil)
+;;   Min trace spacing:  0.127mm (5mil), recommended 0.15mm (6mil)
+;;   Min via drill:      0.3mm
+;;   Min via diameter:   0.5mm (with 0.1mm annular ring)
+;;   Min hole-to-hole:   0.254mm
+;;   Copper-to-edge:     0.3mm (0.2mm possible with surcharge)
+
+;; ─── Power net minimum widths ───
+(rule "Power_trace_width"
+  (condition "A.NetClass == 'Power'")
+  (constraint track_width (min 0.3mm))
+)
+
+;; ─── USB differential pair spacing ───
+(rule "USB_diff_pair"
+  (condition "A.NetClass == 'USB' && B.NetClass == 'USB'")
+  (constraint clearance (min 0.15mm))
+)
+
+;; ─── Antenna connector clearance ───
+;; Keep copper away from U.FL connector area
+(rule "Antenna_clearance"
+  (condition "A.Reference == 'J3'")
+  (constraint clearance (min 0.5mm))
+)
+
+;; ─── Module keep-out ───
+;; No traces under the ESP32-C6-WROOM-1U module RF section
+(rule "Module_RF_keepout"
+  (condition "A.Reference == 'U1' && A.Type == 'Zone'")
+  (constraint clearance (min 0.5mm))
+)
+
+;; ─── JLCPCB minimum via-to-via ───
+(rule "Via_to_via_clearance"
+  (condition "A.Type == 'Via' && B.Type == 'Via'")
+  (constraint hole_to_hole (min 0.254mm))
+)
+
+;; ─── Board edge clearance ───
+(rule "Edge_clearance"
+  (constraint edge_clearance (min 0.3mm))
+)
+
+;; ─── Silkscreen to pad clearance ───
+(rule "Silk_to_pad"
+  (condition "A.Type == 'Text' && B.Type == 'Pad'")
+  (constraint silk_clearance (min 0.15mm))
+)

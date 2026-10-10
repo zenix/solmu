@@ -1,0 +1,26 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "st017",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "tcp_listen",
+        "config": {
+          "port": 9000
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st017/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

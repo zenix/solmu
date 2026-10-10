@@ -1,0 +1,5 @@
+{
+  "ota_broker": "mqtt://broker.emqx.io:1883",
+  "devices": [],
+  "pipelines": []
+}

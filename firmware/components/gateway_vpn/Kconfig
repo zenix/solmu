@@ -1,0 +1,45 @@
+menu "VPN / WireGuard"
+
+    config GATEWAY_VPN_ENABLED
+        bool "Enable WireGuard VPN support"
+        default y
+        help
+            When enabled, the firmware includes the WireGuard VPN client.
+            The VPN tunnel is activated at runtime only if a "wireguard"
+            section is present in the device configuration JSON.
+
+            Disabling this saves approximately 40-60 KB of flash.
+
+    config GATEWAY_VPN_TASK_STACK_SIZE
+        int "VPN manager task stack size (bytes)"
+        default 4096
+        depends on GATEWAY_VPN_ENABLED
+        help
+            Stack size for the VPN management task that handles
+            WireGuard connection lifecycle.
+
+    config GATEWAY_VPN_DEFAULT_KEEPALIVE
+        int "Default persistent keepalive interval (seconds)"
+        default 25
+        depends on GATEWAY_VPN_ENABLED
+        help
+            Default interval for WireGuard persistent keepalive packets.
+            Used when the config JSON does not specify a value.
+            Set to 0 to disable keepalive (not recommended behind NAT).
+
+    config GATEWAY_VPN_DEFAULT_RECONNECT
+        int "Default reconnect interval (seconds)"
+        default 30
+        depends on GATEWAY_VPN_ENABLED
+        help
+            How often to retry the WireGuard handshake after a failure.
+
+    config GATEWAY_VPN_CONNECT_TIMEOUT
+        int "Default connect timeout (seconds)"
+        default 60
+        depends on GATEWAY_VPN_ENABLED
+        help
+            How long vpn_mgr_wait_connected() blocks before giving up
+            and allowing pipelines to start without VPN.
+
+endmenu

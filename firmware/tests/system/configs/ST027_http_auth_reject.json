@@ -1,0 +1,35 @@
+{
+  "devices": [
+    {
+      "id": "sensor_d",
+      "label": "Auth reject test device (PSK)"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "st027",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_listen",
+        "config": {
+          "port": 8084,
+          "uri": "/data",
+          "auth": {
+            "sensor_d": { "method": "psk", "psk": "$encrypt:correct_psk_d" }
+          }
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st027/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

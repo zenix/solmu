@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+
+  # ----------------------------------------------------------------
+  # PostgreSQL 16
+  # ----------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER:     ${POSTGRES_USER:-iotui}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-iotui_secret}
+      POSTGRES_DB:       ${POSTGRES_DB:-iot_gateway_ui}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-iotui} -d ${POSTGRES_DB:-iot_gateway_ui}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - internal
+
+  # ----------------------------------------------------------------
+  # FastAPI backend
+  # ----------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-iotui}:${POSTGRES_PASSWORD:-iotui_secret}@postgres:5432/${POSTGRES_DB:-iot_gateway_ui}
+      CORS_ORIGINS: "http://localhost:3000,http://frontend:3000"
+      LOG_LEVEL:    ${LOG_LEVEL:-info}
+      CREDENTIAL_ENCRYPTION_KEY: ${CREDENTIAL_ENCRYPTION_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - /dev:/dev
+    devices: []
+    privileged: false
+    networks:
+      - internal
+      - external
+
+  # ----------------------------------------------------------------
+  # Next.js frontend
+  # ----------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+      HOSTNAME: "0.0.0.0"
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    networks:
+      - internal
+      - external
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  internal:
+    driver: bridge
+  external:
+    driver: bridge

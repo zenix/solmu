@@ -1,0 +1,34 @@
+{
+  "devices": [],
+  "pipelines": [
+    {
+      "id": "lt021",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtts://broker.emqx.io:8883",
+          "topic": "gw/lt021/in",
+          "qos": 0,
+          "ca_cert_pem": "__MOCK_CA_PEM__",
+          "client_cert_pem": "__MOCK_DEVICE_CERT__",
+          "client_key_pem": "__MOCK_DEVICE_KEY__"
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtts://broker.emqx.io:8883",
+            "topic": "gw/lt021/out",
+            "qos": 0,
+            "ca_cert_pem": "__MOCK_CA_PEM__",
+            "client_cert_pem": "__MOCK_DEVICE_CERT__",
+            "client_key_pem": "__MOCK_DEVICE_KEY__"
+          }
+        }
+      ]
+    }
+  ]
+}

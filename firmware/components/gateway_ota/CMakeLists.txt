@@ -1,0 +1,26 @@
+idf_component_register(
+    SRCS
+        "ota_config.c"
+        "ota_firmware.c"
+        "ota_firmware_mqtt.c"
+        "ota_model.c"
+        "ota_push_server.c"
+    INCLUDE_DIRS "include"
+    REQUIRES
+        freertos
+        esp_common
+        esp_https_ota
+        esp_http_server
+        esp_https_server
+        esp-tls
+        mqtt
+        nvs_flash
+        log
+        json
+        app_update
+        esp_partition
+        mbedtls
+        gateway_core
+        gateway_security
+        gateway_vpn
+)

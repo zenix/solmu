@@ -1,0 +1,35 @@
+{
+  "devices": [
+    {
+      "id": "sensor_up",
+      "label": "Userpass auth test device"
+    }
+  ],
+  "pipelines": [
+    {
+      "id": "st060",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "http_listen",
+        "config": {
+          "port": 8086,
+          "uri": "/data",
+          "auth": {
+            "sensor_up": { "method": "userpass", "username": "sensor_up", "password": "$encrypt:up_secret_60" }
+          }
+        }
+      },
+      "stages": [],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st060/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}

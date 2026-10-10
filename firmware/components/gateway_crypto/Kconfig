@@ -1,0 +1,13 @@
+menu "Credential Encryption"
+
+    config CRYPTO_STORE_DEV_MODE_FALLBACK
+        bool "Allow credential encryption without ATECC608B (INSECURE)"
+        default n
+        help
+            When enabled and the ATECC608B is absent, credential encryption
+            falls back to a software HMAC with a zero key. This allows testing
+            the encrypt/decrypt flow in CI or development environments.
+
+            WARNING: This is NOT secure. Never enable on production hardware.
+
+endmenu

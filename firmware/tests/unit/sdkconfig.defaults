@@ -1,0 +1,38 @@
+# Unit test firmware configuration defaults
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Main task stack — increased from default 3584 to 16 KB to
+# accommodate deep call stacks during unit tests (e.g. JSON
+# parsing, TLS helpers, ATECC auth).
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# Unity framework
+CONFIG_UNITY_ENABLE_FLOAT=y
+CONFIG_UNITY_ENABLE_DOUBLE=y
+CONFIG_UNITY_ENABLE_IDF_TEST_RUNNER=y
+
+# MQTT 5.0 protocol support — needed by mqtt_sub mqtt_version "5" test
+CONFIG_MQTT_PROTOCOL_5=y
+
+# lwIP loopback — needed for loopback TCP tests (mqtt_pub,
+# mqtt_sub, tcp_send) that connect to 127.0.0.1
+CONFIG_LWIP_NETIF_LOOPBACK=y
+CONFIG_LWIP_LOOPBACK_MAX_PBUFS=8
+
+# BLE — needed for BLE decoder and scan unit tests
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ROLE_OBSERVER=y
+CONFIG_BT_NIMBLE_ROLE_BROADCASTER=n
+CONFIG_BT_NIMBLE_ROLE_CENTRAL=n
+CONFIG_BT_NIMBLE_ROLE_PERIPHERAL=n
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=0
+CONFIG_BT_NIMBLE_MAX_BONDS=0
+CONFIG_BT_NIMBLE_MAX_CCCDS=0
+CONFIG_BT_NIMBLE_SM_LEGACY=n
+CONFIG_BT_NIMBLE_SM_SC=n
+
+# Console
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

@@ -1,0 +1,17 @@
+# Local sdkconfig overrides — NOT committed to git.
+#
+# Copy this file:
+#   cp sdkconfig.defaults.local.template sdkconfig.defaults.local
+#
+# Then fill in your Wi-Fi credentials below and rebuild:
+#   idf.py fullclean && idf.py build
+#
+# This file is loaded after sdkconfig.defaults; any values here take precedence.
+
+CONFIG_ESP_WIFI_SSID="your-ssid-here"
+CONFIG_ESP_WIFI_PASSWORD="your-password-here"
+
+# OTA broker URI — set to your local Mosquitto instance.
+# The ESP32 connects here as a client to receive OTA updates.
+# Leave empty to disable OTA in factory defaults.
+#CONFIG_IOTGW_OTA_BROKER_URI="mqtt://192.168.1.100:1883"

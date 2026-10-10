@@ -1,0 +1,134 @@
+##
+## E2E test runner — extends the base docker-compose.yml.
+##
+## Usage:
+##   # Smoke tests only (no device needed):
+##   docker compose -f docker-compose.yml -f docker-compose.e2e.yml run --rm e2e-smoke
+##
+##   # Full suite (device on WiFi required):
+##   docker compose -f docker-compose.yml -f docker-compose.e2e.yml run --rm e2e
+##
+##   # Single tier:
+##   docker compose -f docker-compose.yml -f docker-compose.e2e.yml run --rm e2e npx playwright test tests/tier2-api-push/
+##
+##   # OTA tests only:
+##   docker compose -f docker-compose.yml -f docker-compose.e2e.yml run --rm e2e npx playwright test --grep @ota
+##
+## Notes:
+##   - "e2e" service uses network_mode: host so it can reach the ESP32 device
+##     on the local WiFi network and expose mock servers the device can reach.
+##   - "e2e-smoke" service uses Docker networking — no device needed.
+##   - Mosquitto runs inside the e2e container (started by global-setup.ts).
+##   - Set HOST_IP to the machine's LAN IP (not 127.0.0.1) when testing with
+##     a physical device.
+##
+
+version: "3.9"
+
+services:
+
+  # ──────────────────────────────────────────────────────────────────
+  # Mosquitto broker — shared by backend and test runner
+  # ──────────────────────────────────────────────────────────────────
+  mosquitto:
+    image: eclipse-mosquitto:2
+    command: mosquitto -c /mosquitto/config/mosquitto.conf -v
+    volumes:
+      - ./e2e/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    ports:
+      - "1883:1883"
+    networks:
+      - internal
+      - external
+
+  # ──────────────────────────────────────────────────────────────────
+  # InfluxDB — started on-demand for influxdb egress tests (ST082)
+  # ──────────────────────────────────────────────────────────────────
+  influxdb:
+    image: influxdb:2.7-alpine
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE:        setup
+      DOCKER_INFLUXDB_INIT_USERNAME:    admin
+      DOCKER_INFLUXDB_INIT_PASSWORD:    adminpass123
+      DOCKER_INFLUXDB_INIT_ORG:         iotgw-test
+      DOCKER_INFLUXDB_INIT_BUCKET:      iotgw
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: e2e-test-token-12345
+    networks:
+      - internal
+      - external
+    profiles:
+      - influxdb
+
+  # ──────────────────────────────────────────────────────────────────
+  # E2E test runner — smoke tests (Docker network, no device needed)
+  # ──────────────────────────────────────────────────────────────────
+  e2e-smoke:
+    build:
+      context: ./e2e
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+      - frontend
+      - mosquitto
+    environment:
+      FRONTEND_URL: http://frontend:3000
+      BACKEND_URL:  http://backend:8000
+      MQTT_HOST:    mosquitto
+      MQTT_PORT:    "1883"
+      HOST_IP:      "127.0.0.1"
+      DEPLOY_BROKER_URL: mqtt://mosquitto:1883
+      ST_CONFIGS_DIR: /st-configs
+      HMAC_KEY_FILE:      /keys/.config_hmac_key
+      PSK_KEY_FILE:       /keys/.psk_key
+      WIFI_PROV_KEY_FILE: /keys/.wifi_prov_key
+    volumes:
+      - ../iotesp32/tests/system/configs:/st-configs:ro
+      - ../iotesp32/tests/system/.config_hmac_key:/keys/.config_hmac_key:ro
+      - ../iotesp32/tests/system/.psk_key:/keys/.psk_key:ro
+      - ../iotesp32/tests/system/.wifi_prov_key:/keys/.wifi_prov_key:ro
+      - ./e2e/test-results:/e2e/test-results
+      - ./e2e/playwright-report:/e2e/playwright-report
+    networks:
+      - internal
+    command: ["npx", "playwright", "test", "--project=smoke"]
+
+  # ──────────────────────────────────────────────────────────────────
+  # E2E test runner — full suite (host network for device access)
+  # ──────────────────────────────────────────────────────────────────
+  e2e:
+    build:
+      context: ./e2e
+      dockerfile: Dockerfile
+    depends_on:
+      - backend
+      - frontend
+      - mosquitto
+    # Host network so the container can:
+    #   1. Reach the ESP32 device on the LAN
+    #   2. Expose mock HTTP/TCP servers the device can POST to
+    #   3. Reach frontend/backend on localhost:3000/8000
+    network_mode: host
+    environment:
+      FRONTEND_URL:   http://localhost:3000
+      BACKEND_URL:    http://localhost:8000
+      MQTT_HOST:      localhost
+      MQTT_PORT:      "1883"
+      HOST_IP:        ${HOST_IP:-127.0.0.1}
+      DEVICE_IP:      ${DEVICE_IP:-}
+      # Broker URL the backend uses (Docker DNS — backend is on same network as mosquitto)
+      DEPLOY_BROKER_URL: mqtt://mosquitto:1883
+      ST_CONFIGS_DIR: /st-configs
+      HMAC_KEY_FILE:      /keys/.config_hmac_key
+      PSK_KEY_FILE:       /keys/.psk_key
+      WIFI_PROV_KEY_FILE: /keys/.wifi_prov_key
+      BLE_AVAILABLE:      ${BLE_AVAILABLE:-false}
+    volumes:
+      - ../iotesp32/tests/system/configs:/st-configs:ro
+      - ../iotesp32/tests/system/.config_hmac_key:/keys/.config_hmac_key:ro
+      - ../iotesp32/tests/system/.psk_key:/keys/.psk_key:ro
+      - ../iotesp32/tests/system/.wifi_prov_key:/keys/.wifi_prov_key:ro
+      - ./e2e/test-results:/e2e/test-results
+      - ./e2e/playwright-report:/e2e/playwright-report
+    command: ["npx", "playwright", "test"]

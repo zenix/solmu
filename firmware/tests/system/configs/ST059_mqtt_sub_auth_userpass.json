@@ -1,0 +1,42 @@
+{
+  "devices": [
+    { "id": "broker1", "label": "Catch-all device (userpass attribution)" }
+  ],
+  "pipelines": [
+    {
+      "id": "st059",
+      "exec": "dedicated",
+      "ingress": {
+        "type": "mqtt_sub",
+        "config": {
+          "broker": "mqtt://broker.emqx.io:1883",
+          "topic": "gw/st059/in",
+          "qos": 0,
+          "auth": {
+            "broker1": {
+              "method": "userpass",
+              "device_id": "broker1"
+            }
+          }
+        }
+      },
+      "stages": [
+        {
+          "type": "transform",
+          "name": "enrich_metadata",
+          "config": { "device_id": true }
+        }
+      ],
+      "egress": [
+        {
+          "type": "mqtt_pub",
+          "config": {
+            "broker": "mqtt://broker.emqx.io:1883",
+            "topic": "gw/st059/out",
+            "qos": 0
+          }
+        }
+      ]
+    }
+  ]
+}
