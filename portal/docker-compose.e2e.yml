@@ -71,7 +71,10 @@ services:
       - frontend
       - mosquitto
     environment:
-      FRONTEND_URL: http://frontend:3000
+      # Share the frontend container's network namespace so the UI is served
+      # from http://localhost:3000, a secure context where WebCrypto is available
+      # (the Crypto Tools page needs crypto.subtle). Service names still resolve.
+      FRONTEND_URL: http://localhost:3000
       BACKEND_URL:  http://backend:8000
       MQTT_HOST:    mosquitto
       MQTT_PORT:    "1883"
@@ -88,8 +91,7 @@ services:
       - ${E2E_KEYS_DIR:-../firmware/tests/system}/.wifi_prov_key:/keys/.wifi_prov_key:ro
       - ./e2e/test-results:/e2e/test-results
       - ./e2e/playwright-report:/e2e/playwright-report
-    networks:
-      - internal
+    network_mode: "service:frontend"
     command: ["npx", "playwright", "test", "--project=smoke"]
 
   # ──────────────────────────────────────────────────────────────────
