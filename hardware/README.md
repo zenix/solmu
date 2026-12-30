@@ -53,8 +53,8 @@ USB-C (J3) ─► FB1 ─► VBUS ─► BQ25185 ─┬─ SYS ─► VSYS ─�
 | `schematic.pdf` | Schematic, exported with `kicad-cli` |
 
 The KiCad files are published as they were used to design the board, except
-that an incorrect "EU CE/RED" note was removed from the schematic title block.
-The circuit is unchanged.
+that text errors in the schematic title block were corrected on 2026-12-30,
+including an incorrect "EU CE/RED" note. The circuit is unchanged.
 
 ### Gerbers vs. PCB file
 
@@ -141,16 +141,14 @@ Get them from the manufacturers:
 
 ## Known documentation mismatches in rev A
 
-These are cosmetic. They are deliberately **not** corrected in the
-as-built files:
+These are cosmetic. They are in the PCB file's title block, which is
+deliberately **not** corrected because the file matches the built boards. They
+are not printed on the board.
 
-- **Board size:** the silkscreen and title block say "30x40mm", but the board
-  is 41 × 58.6 mm.
-- **Revision:** the schematic title block says "PROTOYPE" and the PCB says
-  "1.0". Both mean rev A.
-- **Title typo:** the schematic title has a typo ("Securte").
-- **Layer count:** a PCB comment mentions a 2-layer prototype, but rev A is
-  4 layers.
+- **Board size:** it says "30x40mm", but the board is 41 × 58.6 mm.
+- **Revision:** it says "1.0", and the schematic says "PROTOTYPE". Both mean
+  rev A.
+- **Layer count:** it mentions a 2-layer prototype, but rev A is 4 layers.
 
 ## Using it with the firmware
 

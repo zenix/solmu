@@ -5,11 +5,11 @@
 	(uuid "58f6312b-0560-4fb2-bae2-492483fc3b1a")
 	(paper "A3")
 	(title_block
-		(title "SOLMU Securte IoT Gateway")
+		(title "SOLMU Secure IoT Gateway")
 		(date "2026-03-09")
-		(rev "PROTOYPE")
+		(rev "PROTOTYPE")
 		(comment 1 "Wi-Fi 6 + BLE 5 | USB-C + LiPo ")
-		(comment 2 "ESP32-C6-WROOM-1U-N8 | 30x40mm")
+		(comment 2 "ESP32-C6-WROOM-1U-N8 ")
 	)
 	(lib_symbols
 		(symbol "2026-03-16_18-44-58:AP2112R5-3.3TRG1"

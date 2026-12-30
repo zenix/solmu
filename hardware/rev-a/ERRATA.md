@@ -46,14 +46,14 @@ fix for a later revision.
 - **Planned fix:** *(to be decided, e.g. gate the USB data lines with VBUS
   presence, or add a VBUS-detect GPIO.)*
 
-## E3: Silkscreen and title-block text
+## E3: PCB title-block text
 
-- **Problem:** the silkscreen says "30x40mm", but the board is 41 × 58.6 mm.
-  The revision fields are inconsistent ("PROTOYPE" / "1.0"), and the schematic
-  title has a typo.
-- **Symptom:** cosmetic only.
+- **Problem:** the title block in the PCB file says "30x40mm", but the board is
+  41 × 58.6 mm. It also mentions a 2-layer prototype, but rev A has 4 layers.
+- **Symptom:** cosmetic only. The text is not printed on the board.
 - **Workaround:** none needed.
-- **Planned fix:** correct them in the next revision.
+- **Planned fix:** correct it in the next revision. The schematic title block
+  is already corrected.
 
 ## E4: TP1 / VBUS via not connected on built boards
 
