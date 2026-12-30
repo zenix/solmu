@@ -8,7 +8,8 @@ privately through GitHub's
 ("Report a vulnerability" on the Security tab).
 
 **SOLMU is parked and unmaintained** (see [STATUS.md](STATUS.md)). Reports may
-go unanswered, and fixes should not be expected.
+go unanswered, and the maintainer plans no fixes. Pull requests for the known
+limitations below are welcome.
 
 ## Supported versions
 

@@ -95,9 +95,9 @@ These are pulled as container images. They are not part of this repository:
 The KiCad design is licensed under CERN-OHL-P-2.0. It embeds symbols and
 footprints for these four parts, which came from third-party libraries:
 
-- BQ25185DLHR
-- MAX17048G+T10
-- AP2112R5-3.3
-- ESP32-C6-WROOM-1U-N8
+- BQ25185DLHR and MAX17048G+T10: from SnapEDA (SnapMagic Search), CC BY-SA 4.0
+  with Design Exception 1.0
+- AP2112R5-3.3 and ESP32-C6-WROOM-1U-N8: source not recorded, license not
+  confirmed
 
 Those models remain under their providers' terms. See `hardware/README.md`.

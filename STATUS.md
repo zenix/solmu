@@ -2,7 +2,8 @@
 
 **Parked on 2026-12-30, unpublished.** The repository is complete enough to
 read, build and pick up again, but it has known problems that should be fixed
-before a public release. No further work is planned.
+before a public release. The maintainer plans
+no further work, but pull requests are welcome.
 
 ## What this is
 
@@ -15,6 +16,8 @@ with fresh history. Start with [README.md](README.md).
 | `firmware/` | `iotesp32` at `aac4659` |
 | `portal/` | `config-ui` at `8e6929a` |
 | `hardware/rev-a/` | `esp32c6-iot-sensor-v2` (KiCad) |
+
+The maintainer has confirmed that none of the code came from client work.
 
 The import commit message has the first two hashes swapped. This table is
 correct. Neither source repo had newer commits on 2026-12-30.
@@ -79,6 +82,6 @@ corrected to match on 2026-12-30; the code was not changed.
   18 kΩ), but no test with the new value is recorded.
 - Erratum E2 (USB back-drive): planned fix.
 - Board photos.
-- Confirmation that no code came from client work. A search for the obvious
-  names found nothing.
+- Source and license of the AP2112 and ESP32-C6 module part models embedded in
+  the KiCad files (see [hardware/README.md](hardware/README.md)).
 - Whether the commit email should be public.

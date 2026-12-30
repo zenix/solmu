@@ -14,7 +14,10 @@ encryption.
 > config and model updates can be replayed, and the portal uses a Next.js
 > version with critical vulnerabilities. Firmware updates over MQTT do not work
 > in the shipped builds. Read [STATUS.md](STATUS.md) first. There is no
-> support, and issues and pull requests may go unanswered.
+> support.
+>
+> **Pull requests are welcome**, especially for the problems listed in
+> STATUS.md. Reviews may be slow. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 > [!CAUTION]
 > **The portal (control UI) has no authentication.** Anyone who can reach it

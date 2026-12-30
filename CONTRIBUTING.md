@@ -1,8 +1,8 @@
 # Contributing to SOLMU
 
-> **The project is parked** (see [STATUS.md](STATUS.md)). Issues and pull
-> requests may go unanswered. The rest of this page describes how contributions
-> were meant to work.
+> **The project is parked, but pull requests are welcome**, especially for the
+> known problems in [STATUS.md](STATUS.md). The maintainer plans no further work
+> of their own, so reviews may be slow.
 
 Thanks for your interest. SOLMU is a reference design maintained in spare time
 (about an hour a week), so some ground rules keep it manageable.
@@ -93,4 +93,4 @@ for a worked example. A plugin PR should include:
 
 - Keep each PR to one concern. Small PRs get reviewed faster.
 - Describe what changed and why, and how you tested it.
-- Expect a review within a few weeks, not days.
+- Reviews may take a while.
