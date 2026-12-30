@@ -26,7 +26,7 @@ encryption.
 > trusted network. See [SECURITY.md](SECURITY.md) for this and the other known
 > limitations.
 
-<!-- Board photo: hardware/rev-a/images/board-top.jpg (to be added) -->
+![SOLMU rev A board, top side, with the external antenna connected](hardware/rev-a/images/board-top.png)
 
 ## What is in this repository
 

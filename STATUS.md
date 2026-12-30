@@ -83,6 +83,5 @@ corrected to match on 2026-12-30; the code was not changed.
 - Erratum E1 (brownout): the cause is identified (R7 should be 13 kΩ, not
   18 kΩ), but no test with the new value is recorded.
 - Erratum E2 (USB back-drive): planned fix.
-- Board photos.
 - The AP2112 and ESP32-C6 module part models embedded in the KiCad files are
   from Ultra Librarian. See `hardware/README.md`.
