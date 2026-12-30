@@ -82,6 +82,7 @@ corrected to match on 2026-12-30; the code was not changed.
   18 kΩ), but no test with the new value is recorded.
 - Erratum E2 (USB back-drive): planned fix.
 - Board photos.
-- Source and license of the AP2112 and ESP32-C6 module part models embedded in
-  the KiCad files (see [hardware/README.md](hardware/README.md)).
+- The AP2112 and ESP32-C6 module part models embedded in the KiCad files are
+  believed to be from Ultra Librarian. Its terms do not clearly allow publishing
+  them in an open design. See `hardware/README.md`.
 - Whether the commit email should be public.

@@ -102,15 +102,21 @@ example with "Update symbols/footprints from library":
 |---|---|---|---|
 | TI BQ25185DLHR | `BQ25185DLHR` | [SnapEDA / SnapMagic Search](https://www.snapeda.com/parts/BQ25185DLHR/Texas+Instruments/view-part/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with Design Exception 1.0 |
 | Analog Devices MAX17048G+T10 | `MAX17048G_T10` | [SnapEDA / SnapMagic Search](https://www.snapeda.com/parts/MAX17048G+T10/Analog+Devices/view-part/) | CC BY-SA 4.0 with Design Exception 1.0 |
-| Diodes Inc. AP2112R5-3.3TRG1 | `2026-03-16_18-44-58` (imported) | Not recorded. The naming suggests an Ultra Librarian export | Not confirmed |
-| Espressif ESP32-C6-WROOM-1U-N8 | `ESP32-C6-WROOM-1U-N8` | Not recorded. The naming suggests an Ultra Librarian export | Not confirmed |
+| Diodes Inc. AP2112R5-3.3TRG1 | `2026-03-16_18-44-58` (imported) | [Ultra Librarian](https://www.ultralibrarian.com/legal) (believed, from the naming) | Proprietary, Ultra Librarian terms |
+| Espressif ESP32-C6-WROOM-1U-N8 | `ESP32-C6-WROOM-1U-N8` | [Ultra Librarian](https://www.ultralibrarian.com/legal) (believed, from the naming) | Proprietary, Ultra Librarian terms |
 
 These embedded models remain under their providers' terms and are not
 relicensed under CERN-OHL-P-2.0. The SnapEDA design exception allows its
-models to be used in a design without putting the design under CC BY-SA. If
-you need clear terms for the other two, replace them with equivalents, for
-example from the KiCad or
-[Espressif](https://github.com/espressif/kicad-libraries) libraries.
+models to be used in a design without putting the design under CC BY-SA.
+
+The AP2112 and ESP32-C6 module symbols and footprints belong to their
+respective owners. They are included only as part of this board design, and
+this repository gives no permission to extract or reuse them. Ultra Librarian's
+terms do not clearly allow publishing them in an open design. Get your own copy
+from the original source, or replace them with equivalents, for example from
+the KiCad or
+[Espressif](https://github.com/espressif/kicad-libraries) libraries. If you own
+rights in these models and object to their inclusion, please open an issue.
 
 ### Datasheets
 
