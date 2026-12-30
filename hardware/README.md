@@ -53,8 +53,9 @@ USB-C (J3) ─► FB1 ─► VBUS ─► BQ25185 ─┬─ SYS ─► VSYS ─�
 | `schematic.pdf` | Schematic, exported with `kicad-cli` |
 
 The KiCad files are published as they were used to design the board, except
-that text errors in the schematic title block were corrected on 2026-12-30,
-including an incorrect "EU CE/RED" note. The circuit is unchanged.
+that text errors in the schematic and PCB title blocks were corrected on
+2026-12-30, including an incorrect "EU CE/RED" note. The circuit and the board
+layout are unchanged.
 
 ### Gerbers vs. PCB file
 
@@ -139,16 +140,10 @@ Get them from the manufacturers:
      before you order.
 4. The mounting holes (H1–H4) and test points (TP1–TP5) are not assembled.
 
-## Known documentation mismatches in rev A
+## Revision names
 
-These are cosmetic. They are in the PCB file's title block, which is
-deliberately **not** corrected because the file matches the built boards. They
-are not printed on the board.
-
-- **Board size:** it says "30x40mm", but the board is 41 × 58.6 mm.
-- **Revision:** it says "1.0", and the schematic says "PROTOTYPE". Both mean
-  rev A.
-- **Layer count:** it mentions a 2-layer prototype, but rev A is 4 layers.
+The PCB file's title block says revision "1.0" and the schematic says
+"PROTOTYPE". Both mean rev A.
 
 ## Using it with the firmware
 

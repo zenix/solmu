@@ -46,14 +46,11 @@ fix for a later revision.
 - **Planned fix:** *(to be decided, e.g. gate the USB data lines with VBUS
   presence, or add a VBUS-detect GPIO.)*
 
-## E3: PCB title-block text
+## E3: Title-block text (corrected)
 
-- **Problem:** the title block in the PCB file says "30x40mm", but the board is
-  41 × 58.6 mm. It also mentions a 2-layer prototype, but rev A has 4 layers.
-- **Symptom:** cosmetic only. The text is not printed on the board.
-- **Workaround:** none needed.
-- **Planned fix:** correct it in the next revision. The schematic title block
-  is already corrected.
+The title blocks in the schematic and PCB files had the wrong board size and
+some typos. They were corrected on 2026-12-30. The text is not printed on the
+board, so built boards are not affected.
 
 ## E4: TP1 / VBUS via not connected on built boards
 

@@ -12,7 +12,7 @@
 		(date "2026-03-08")
 		(rev "1.0")
 		(company "IoT Sensor Project")
-		(comment 1 "30x40mm | 2-layer prototype / 4-layer production")
+		(comment 1 "41 x 58.6mm |  4-layer")
 		(comment 2 "JLCPCB compatible | 0.15mm min trace | 0.3mm min via drill")
 	)
 	(layers
