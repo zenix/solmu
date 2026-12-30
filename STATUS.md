@@ -1,9 +1,9 @@
 # Project status
 
-**Parked on 2026-12-30, unpublished.** The repository is complete enough to
-read, build and pick up again, but it has known problems that should be fixed
-before a public release. The maintainer plans
-no further work, but pull requests are welcome.
+**Parked on 2026-12-30, with no release made.** The repository is complete
+enough to read, build and pick up again, but it has known problems that should
+be fixed before anyone deploys it or makes a release. The maintainer plans no
+further work, but pull requests are welcome.
 
 ## What this is
 
@@ -39,7 +39,7 @@ workflows, which have never run.
 Found by code review, not reproduced on a board. The other documents were
 corrected to match on 2026-12-30; the code was not changed.
 
-### Fix before publishing
+### Fix before any release
 
 1. **Signed config and model updates can be replayed.** The HMAC does not
    cover the version number. Anyone who can publish to the broker can resend

@@ -5,7 +5,7 @@
 > of their own, so reviews may be slow.
 
 Thanks for your interest. SOLMU is a reference design maintained in spare time
-(about an hour a week), so some ground rules keep it manageable.
+so some ground rules keep it manageable.
 
 ## Before you start
 
