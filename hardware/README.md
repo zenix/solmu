@@ -24,7 +24,7 @@ Economic (top-side SMD) assembly.
 |---|---|
 | MCU | ESP32-C6-WROOM-1U-N8 (Wi-Fi 6, BLE 5, 802.15.4; U.FL antenna) |
 | Secure element | ATECC608B-MAHDA-S on I2C (GPIO 6/7, address 0x60) |
-| Battery charger | TI BQ25185DLHR with power path: 300 mA charge, 500 mA input limit, 4.2 V |
+| Battery charger | TI BQ25185DLHR with power path: 300 mA charge, 500 mA input limit (too low, see erratum [E1](rev-a/ERRATA.md)), 4.2 V |
 | Fuel gauge | MAX17048G+T10, 1-cell Li-ion/LiPo, I2C, alert on GPIO4 |
 | Regulator | AP2112R5-3.3 LDO, 600 mA, always on from VSYS |
 | USB | USB-C 2.0 Full Speed to the native USB Serial/JTAG, with USBLC6-2 ESD protection |

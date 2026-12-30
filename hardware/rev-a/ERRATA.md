@@ -10,19 +10,27 @@ fix for a later revision.
   release, and add any hardware bodges, ideally with a photo in images/.
 -->
 
-## E1: Brownout resets during Wi-Fi transmit
+## E1: Brownout resets during Wi-Fi transmit (R7 sets the input limit too low)
 
-- **Problem:** Wi-Fi TX current spikes pull +3V3 below the ESP32-C6 brownout
-  threshold, especially on battery. *(Root cause to be confirmed: LDO
-  headroom at low VBAT, bulk capacitance, or battery/connector resistance.)*
+- **Problem:** R7 (18 kΩ on the BQ25185 ILIM/VSET pin) limits the USB input
+  current to 500 mA (475 mA typical). That is too low for this board: Wi-Fi
+  transmit peaks and battery charging (300 mA) share it, and +3V3 can dip
+  below the ESP32-C6 brownout threshold. The boards were assembled as
+  designed; the design value is wrong.
 - **Symptom:** random resets under radio load. The reset reason is brownout.
-- **Workaround:** the firmware does three things:
+- **Workaround:** replace R7 with **13 kΩ** (0603, 1%), which sets a 1.1 A
+  input limit and keeps the 4.2 V battery voltage (BQ25185 datasheet,
+  Table 7-1). Use a USB supply that can deliver it. The firmware also reduces
+  the problem:
   - sets the brownout detector to level 3 (~2.55 V) instead of level 7
     (`firmware/sdkconfig.defaults`)
   - reduces Wi-Fi TX power
   - logs brownout diagnostics at boot
-- **Planned fix:** *(to be decided, e.g. more bulk capacitance on +3V3, or a
-  low-dropout buck-boost instead of the LDO.)*
+- **Planned fix:** R7 = 13 kΩ in the next revision. The rev A schematic, PCB
+  and BOM still say 18 kΩ.
+- **Limits of this fix:** no test result with 13 kΩ is recorded here yet. R7
+  has no effect when the board runs on battery alone, so resets there would
+  have another cause. The AP2112 regulator is still rated for 600 mA on +3V3.
 
 ## E2: USB D+ back-drives VBUS when running on battery
 

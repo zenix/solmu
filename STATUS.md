@@ -77,7 +77,9 @@ documents in this repo, this list is right.
 
 ## Open questions for the maintainer
 
-- Errata E1 (brownout) and E2 (USB back-drive): root cause and planned fix.
+- Erratum E1 (brownout): the cause is identified (R7 should be 13 kΩ, not
+  18 kΩ), but no test with the new value is recorded.
+- Erratum E2 (USB back-drive): planned fix.
 - Board photos.
 - Confirmation that no code came from client work. A search for the obvious
   names found nothing.
