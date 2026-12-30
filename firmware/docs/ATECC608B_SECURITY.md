@@ -404,8 +404,8 @@ TLS server:
 
 **Component:** `ota_config.c` | **Slot:** 1 (Config HMAC)
 
-Configuration updates delivered via MQTT are verified using HMAC-SHA256 and
-monotonic version counters:
+Configuration updates delivered via MQTT are verified using HMAC-SHA256. A version
+counter is also checked, but it is not signed:
 
 ```json
 {
@@ -419,30 +419,32 @@ monotonic version counters:
 1. Receive config update message via MQTT
 2. Extract the `json` object and `hmac` field
 3. Verify: `HMAC-SHA256(slot1_key, json_string) == hmac`
-4. Check `version > stored_version` (monotonic replay protection, NVS `ota_ver`/`cfg`)
-5. If valid, apply the new configuration
-6. Persist new version counter to NVS
+4. Check `version > stored_version` (NVS `ota_ver`/`cfg`)
+5. Persist new version counter to NVS
+6. Apply the new configuration
 7. Publish ACK with status to MQTT
 
-This prevents unauthorized, tampered, or replayed configuration changes from
-being applied to the device, even if the MQTT broker is compromised.
+This prevents unauthorized or tampered configurations from being applied, even
+if the MQTT broker is compromised. It does **not** prevent replay: the HMAC does
+not cover `version`, so an old signed config can be resent with a higher one.
 
 ### 9.2. Model OTA
 
 **Component:** `ota_model.c` | **Slot:** 1 (Config HMAC)
 
 TFLite model updates are delivered via MQTT as chunked transfers and verified
-using SHA-256 integrity checks, HMAC-SHA256 authentication, and monotonic
-version counters:
+using SHA-256 integrity checks and HMAC-SHA256 authentication. The version
+counter is not signed, so replay is possible as in 9.1:
 
 **Verification flow:**
 1. On chunk 0: verify security HW available
-2. Check `version > stored_version` (monotonic replay protection, NVS `ota_ver`/`model`)
-3. Erase model partition and write chunks (version check **before** erase prevents replay-triggered data loss)
+2. Check `version > stored_version` (NVS `ota_ver`/`model`)
+3. Collect the chunks in RAM
 4. On last chunk: verify `SHA-256(all_chunks) == sha256` field
 5. Verify `HMAC-SHA256(slot1_key, sha256_digest) == hmac` field
-6. Persist new version counter to NVS
-7. Reload inference pipeline
+6. Erase the model partition and write the verified model
+7. Persist new version counter to NVS
+8. Reload inference pipeline
 
 ---
 
@@ -589,9 +591,9 @@ This is implemented in:
   challenge per connection attempt
 - **Replay resistance**: HTTP and TCP auth include timestamps in the signed
   message; the server can enforce a time window (not currently implemented but
-  the timestamp is available). OTA channels (config and model) use **monotonic
-  version counters** stored in NVS — any payload with `version <= stored` is
-  rejected before the update is applied
+  the timestamp is available). OTA channels (config and model) reject
+  `version <= stored`, but the version is **not signed**, so an old signed
+  payload can be replayed with a higher version
 
 ---
 

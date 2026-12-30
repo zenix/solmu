@@ -7,20 +7,12 @@ privately through GitHub's
 [private vulnerability reporting](https://github.com/zenix/solmu/security/advisories/new)
 ("Report a vulnerability" on the Security tab).
 
-SOLMU is maintained on a best-effort basis by one person in their spare time.
-Here is what you can expect:
-
-- I acknowledge reports when I can, usually within two weeks.
-- Security reports go ahead of all other work on the project.
-- Fixes go into the latest release only. Older releases are not patched.
-- I will credit you in the advisory unless you ask me not to.
+**SOLMU is parked and unmaintained** (see [STATUS.md](STATUS.md)). Reports may
+go unanswered, and fixes should not be expected.
 
 ## Supported versions
 
-| Version | Supported |
-|---|---|
-| Latest release (0.1.x) | Yes |
-| Anything older | No |
+No version is supported.
 
 ## Known limitations
 
@@ -45,16 +37,19 @@ fuller explanation is in [docs/security-model.md](docs/security-model.md).
 ### Firmware
 
 5. **Firmware OTA has no signature check without the ATECC608B.** Config and
-   model OTA refuse to run without the secure element, but firmware OTA over
-   MQTT accepts unsigned images when no ATECC608B is present and an
-   `ota_broker` is configured. The HTTP push server refuses without the
-   secure element.
+   model OTA refuse to run without the secure element, but the firmware OTA
+   code over MQTT does not require a signature when no ATECC608B is present
+   and an `ota_broker` is configured. In the shipped build profiles the
+   download currently fails before that matters (see 14). The HTTP push server
+   refuses without the secure element.
 6. **Firmware OTA writes before it verifies.** An image with a bad signature
    is rejected before the device boots it, but it has already overwritten the
    inactive OTA slot. The running firmware is not affected.
-7. **Model OTA erases before it authenticates.** The model partition is erased
-   on the first chunk, before the HMAC check completes. A forged payload can
-   repeatedly erase the model, though it cannot replace it.
+7. **Signed config and model updates can be replayed.** The HMAC does not cover
+   the version number. Anyone who can publish to the broker can resend an old
+   signed update with a higher version and have it accepted, or send a very
+   high version to block later updates. Models pushed over HTTP carry no
+   version at all.
 8. **Dev mode uses a fixed all-zero key.** `CONFIG_CRYPTO_STORE_DEV_MODE_FALLBACK`
    (the `devkit` build profile) makes credential encryption trivially
    reversible. Nothing stops it from being combined with secure boot.
@@ -62,18 +57,25 @@ fuller explanation is in [docs/security-model.md](docs/security-model.md).
    Wi-Fi HMAC or nonce accepts its Wi-Fi credentials without verification.
 10. **Signed HTTP requests can be replayed.** HMAC-signed HTTP ingress requests
     are not checked for timestamp freshness or reuse.
-11. **No certificate pinning.** OTA downloads and cloud egress rely on the CA
-    bundle or a CA PEM you supply.
+11. **No certificate pinning.** Cloud egress relies on the CA bundle or a CA
+    PEM you supply.
 12. **MQTT credentials can travel in cleartext.** If an `mqtt://` (not
     `mqtts://`) broker is configured with a username and password, they are
     sent in cleartext. Nothing warns you.
 13. **No persistent audit log.** Security events go only to the volatile
     serial log.
+14. **Firmware OTA over MQTT does not work in the shipped profiles.** No server
+    verification is configured, so ESP-IDF refuses to start the download.
+15. **Old signed firmware is accepted.** There is no downgrade protection.
+16. **Rollback is limited.** New firmware is marked valid at the start of boot,
+    so a failure after that point does not roll back.
+17. **A signature check can be skipped.** If the update partition lookup fails,
+    `ota_firmware.c` logs a warning and continues instead of refusing.
 
 ### Development services
 
-14. **The `dev/` stacks are for development only.** Mosquitto allows anonymous
+18. **The `dev/` stacks are for development only.** Mosquitto allows anonymous
     access, and InfluxDB and Grafana use the credentials from your `.env`.
 
-Pull requests that address any of these are very welcome. Please open an issue
-first to agree on the approach.
+The portal also uses Next.js 14.2.35, which has known critical vulnerabilities.
+See [STATUS.md](STATUS.md).

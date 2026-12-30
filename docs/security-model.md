@@ -16,8 +16,8 @@ held in hardware, not on keeping the design secret.
 
 **Who it defends against:**
 
-- An attacker on the same network or broker who can send, replay or modify
-  traffic.
+- An attacker on the same network or broker who can send or modify traffic.
+  **Replay is not fully covered**: see [Known limitations](#known-limitations).
 - Someone with brief physical access who reads out flash.
 
 **Out of scope:**
@@ -37,7 +37,7 @@ address 0x60).
 | Function | Mechanism | ATECC slot |
 |---|---|---|
 | Device identity, payload signing | ECDSA P-256; the private key is generated on the chip and never leaves it | 0 |
-| Config and model OTA | HMAC-SHA256 over the payload, plus a monotonic version counter against replay | 1 |
+| Config and model OTA | HMAC-SHA256 over the payload. The version counter is **not** covered by the HMAC, so replay is possible | 1 |
 | Firmware OTA | ECDSA signature checked against the provisioned public key | 10 |
 | Credential encryption at rest | AES-128-GCM in the chip, with a rotation slot | 6 / 7 |
 | Key derivation | HMAC-KDF master key | 13 |
@@ -64,8 +64,8 @@ a stock DevKit.
 - **Config and model OTA over MQTT are disabled.** Without the chip there is
   no key to verify them with. Use the serial console or the portal's serial
   push instead.
-- **Firmware OTA is not verified.** If you configure an `ota_broker`, anyone
-  who can publish to that broker can install firmware. Leave `ota_broker`
+- **Firmware OTA is not verified.** If you configure an `ota_broker`, the code
+  accepts unsigned images from anyone who can publish to that broker. Leave `ota_broker`
   unset in dev mode.
 - **No device identity, no payload signing, no Wi-Fi change protection.**
 
@@ -80,9 +80,10 @@ most important items:
   plaintext. Keep it on localhost or an isolated network.
 - **The portal's database holds per-device HMAC keys.** Compromising the
   portal host therefore means being able to sign configs for every device.
-- **Firmware OTA writes before it verifies, and model OTA erases before it
-  authenticates.** A bad image never runs, but it can destroy the inactive
-  slot or the stored model.
+- **Signed config and model updates can be replayed**, because the version
+  number is not signed.
+- **Firmware OTA writes before it verifies.** A bad image never runs, but it
+  overwrites the inactive slot. Old signed firmware is also accepted.
 
 ## Reporting
 

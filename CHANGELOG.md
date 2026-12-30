@@ -7,7 +7,7 @@ include breaking changes.
 
 ## [0.1.0] - Unreleased
 
-First public release.
+Never released: the project was parked first. See [STATUS.md](STATUS.md).
 
 ### Added
 

@@ -33,16 +33,15 @@ workflows, which have never run.
 
 ## Known problems
 
-Found by code review, not reproduced on a board. Where these contradict other
-documents in this repo, this list is right.
+Found by code review, not reproduced on a board. The other documents were
+corrected to match on 2026-12-30; the code was not changed.
 
 ### Fix before publishing
 
 1. **Signed config and model updates can be replayed.** The HMAC does not
    cover the version number. Anyone who can publish to the broker can resend
    an old signed update with a higher version, or use a very high version to
-   block later updates. The replay-protection claims in the docs are wrong.
-   Fixing it changes the firmware, portal, scripts and tests together.
+   block later updates. Fixing it changes the firmware, portal, scripts and tests together.
    Code: `firmware/components/gateway_ota/ota_config.c`, `ota_model.c`.
 2. **Firmware OTA over MQTT fails in the shipped profiles.**
    `ota_firmware.c` configures no server verification, so ESP-IDF refuses to
@@ -53,8 +52,8 @@ documents in this repo, this list is right.
 
 ### Fix before asking anyone to try it
 
-4. **The quickstart breaks at "add a stage".** The console takes 256
-   characters and that command is 329. The portal's serial push sends the same
+4. **A DevKit cannot load a config with stages.** The console takes 255
+   characters, and a one-filter pipeline needs about 330. The portal's serial push sends the same
    command, so it has the same limit.
 5. **Firmware release zips lack the full license notices** for esp_wireguard
    (BSD-3-Clause) and yxml (MIT).
@@ -64,8 +63,7 @@ documents in this repo, this list is right.
 
 ### Smaller
 
-7. `SECURITY.md` item 7 is wrong: model updates are verified in RAM before the
-   partition is erased.
+7. Models pushed over HTTP carry no version, so old ones are accepted.
 8. Firmware is marked valid at the start of boot, so automatic rollback does
    not catch later failures.
 9. Old signed firmware is accepted; there is no downgrade protection.

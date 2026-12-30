@@ -446,12 +446,11 @@ sequenceDiagram
 
     Cloud->>GW: MQTT "config/update" {json, version, hmac}
     GW->>GW: Verify HMAC (ATECC608B)
-    GW->>GW: Check version > stored (monotonic replay protection)
-    GW->>GW: JSON schema validate
+    GW->>GW: Check version > stored (version is not signed)
+    GW->>NVS: Persist new version counter
     GW->>NVS: Write (chunked if >4 KB)
     GW->>Router: router_reload()
     Router->>Router: Diff old vs new → stop/start modules
-    GW->>NVS: Persist new version counter
     Router-->>Cloud: MQTT "config/ack" {version, status}
 ```
 
@@ -462,7 +461,8 @@ sequenceDiagram
 
 Uses ESP-IDF `esp_https_ota` with ATECC608B signature verification:
 - **ATECC slot 10 (rotatable):** ECDSA P-256 verified after download, before commit. Mandatory when ATECC present. Signing key can be updated via provisioning.
-- A/B partitions for rollback on failed boot
+- A/B partitions. Rollback only covers failures before `app_main` marks the image valid
+- **Known problem:** the MQTT path fails in the shipped profiles (see `STATUS.md`)
 - Secure Boot V2 (eFuse) is documented but **not currently enabled** — see `docs/SECURE_BOOT.md`
 
 ### 5.4 Wi-Fi Provisioning

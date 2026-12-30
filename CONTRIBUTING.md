@@ -1,5 +1,9 @@
 # Contributing to SOLMU
 
+> **The project is parked** (see [STATUS.md](STATUS.md)). Issues and pull
+> requests may go unanswered. The rest of this page describes how contributions
+> were meant to work.
+
 Thanks for your interest. SOLMU is a reference design maintained in spare time
 (about an hour a week), so some ground rules keep it manageable.
 

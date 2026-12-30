@@ -19,7 +19,7 @@ The `tinyml_inference` transform loads a TensorFlow Lite Micro model from a **fl
 ## Updating the model
 
 - **Firmware OTA** updates only the app slots (`ota_0` / `ota_1`); the model partition is unchanged.
-- **Model OTA** via MQTT (`ota_model.c`): accepts chunked TFLite transfers with SHA-256 integrity + HMAC-SHA256 authentication (ATECC608B slot 1) and monotonic version counter. The version check happens **before** partition erase to prevent replay-triggered data loss. Model OTA requires the ATECC608B to be available.
+- **Model OTA** via MQTT (`ota_model.c`): accepts chunked TFLite transfers with SHA-256 integrity + HMAC-SHA256 authentication (ATECC608B slot 1). The model is verified in RAM before the partition is erased. The version counter is not signed, so old signed models can be replayed.
 - **Manual re-flash**: `esptool.py write_flash 0x3C0000 new_model.tflite`
 
 ## No compiled-in model

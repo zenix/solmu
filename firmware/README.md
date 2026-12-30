@@ -56,9 +56,9 @@ Most IoT firmware is hard-coded: to change the cloud target, change a filter thr
 
 ### OTA Updates
 
-- **Firmware OTA** over HTTP(S) with ECDSA verification (ATECC slot 10, mandatory when ATECC present) and automatic rollback on failure (`A/B` partition scheme)
-- **Config OTA** via MQTT — HMAC-authenticated (slot 1, mandatory), monotonic version counter (replay protection), applied atomically at runtime, no reboot
-- **Model OTA** via MQTT — chunked TFLite transfer with SHA-256 + HMAC verification (slot 1, mandatory), monotonic version counter checked before partition erase
+- **Firmware OTA** over HTTP(S) with ECDSA verification (ATECC slot 10, mandatory when ATECC present) and A/B partitions. **Over MQTT this fails in the shipped builds**, and rollback only covers failures very early in boot: see [known limitations](../SECURITY.md#known-limitations)
+- **Config OTA** via MQTT — HMAC-authenticated (slot 1, mandatory), version counter (not signed, so **not** replay protection), applied at runtime, no reboot
+- **Model OTA** via MQTT — chunked TFLite transfer with SHA-256 + HMAC verification (slot 1, mandatory), verified in RAM before the partition is erased; the version counter is not signed
 - Config and model OTA are **disabled** when ATECC608B is unavailable
 
 ### VPN / WireGuard
@@ -507,20 +507,23 @@ Firmware images are verified using ECDSA P-256 against ATECC608B slot 10:
 - The signing key in slot 10 can be updated via provisioning (rotatable)
 - If verification fails, the OTA is aborted without committing
 
-On successful flash the gateway reboots into the new slot; on failure it rolls back automatically (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y`).
+On successful flash the gateway reboots into the new slot; it rolls back only if the new image fails before the start of `app_main`, where it is marked valid (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y`).
+
+> **Known problem:** the MQTT path fails in the shipped profiles because no server verification is configured. See [STATUS.md](../STATUS.md).
 
 > **Note:** Secure Boot V2 (eFuse-based verification) is documented in `docs/SECURE_BOOT.md` but not currently enabled. When enabled, it would add an additional permanent verification layer at `esp_https_ota_finish()`.
 
 ```
-MQTT topic (subscribe): gw/<device-id>/ota/firmware
+MQTT topic (subscribe): config/firmware_update
 Payload: { "url": "https://your-server.com/firmware.bin", "signature": "<base64 64-byte ECDSA sig>" }
 ```
 
 ### Config OTA
 
 The `ota_config` module accepts pipeline JSON on a separate topic and stores it in NVS.
-Updates are HMAC-authenticated (ATECC608B slot 1, mandatory) and protected against replay attacks
-via a monotonic version counter stored in NVS. The router reloads atomically — no reboot needed.
+Updates are HMAC-authenticated (ATECC608B slot 1, mandatory). Versions must increase, but the
+version is not covered by the HMAC, so an old signed config **can be replayed** with a higher
+version. The router reloads without a reboot.
 
 ```
 MQTT topic (subscribe): config/update
@@ -530,9 +533,9 @@ Payload: { "json": {...}, "version": N, "hmac": "hex" }
 ### Model OTA
 
 The `ota_model` module accepts chunked TFLite model transfers on MQTT. Each transfer
-is verified with SHA-256 integrity + HMAC-SHA256 authentication (slot 1). A monotonic
-version counter is checked **before** partition erase, preventing replay attacks from
-bricking inference by erasing the model.
+is verified with SHA-256 integrity + HMAC-SHA256 authentication (slot 1). The model
+is verified in RAM before the partition is erased. Versions must increase, but the version is not
+covered by the HMAC, so an old signed model **can be replayed** with a higher version.
 
 ```
 MQTT topic (subscribe): model/chunk

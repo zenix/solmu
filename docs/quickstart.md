@@ -91,10 +91,13 @@ The router reloads straight away; it doesn't reboot. `status` shows the
 pipeline and the message pool.
 
 > [!NOTE]
-> The serial console accepts lines of up to 256 characters, so it is only
-> practical for small configs. Load larger ones with the portal (below) or over
-> MQTT on a board with a secure element. See
-> [CONFIGURATION.md](../firmware/CONFIGURATION.md).
+> The serial console accepts commands of up to 255 characters. The one above
+> only just fits, so there is no room to add a stage. On a DevKit without a
+> secure element there is currently no working way to load a larger config:
+> MQTT config updates are disabled, and the portal's serial push uses the same
+> console. Raising `repl_config.max_cmdline_length` in
+> `firmware/components/gateway_diagnostics/serial_cli.c` and rebuilding should
+> help, but this is untested.
 
 ## 6. Send data through it
 
@@ -115,10 +118,9 @@ docker compose exec mosquitto mosquitto_pub -t solmu/in -m '{"device_id":"temp_0
 The subscriber should print your message on `solmu/in`, and the gateway's
 output on `solmu/out`. **Data is flowing.**
 
-Now add a stage. For example, put
-`{"type":"filter","name":"range_check","config":{"field":"value","min":-40,"max":125}}`
-into `stages`, send a value of 500, and watch it get dropped. `dlq` on the
-console shows rejected messages.
+To see what filters and transforms can do, read
+[CONFIGURATION.md](../firmware/CONFIGURATION.md). Configs that use them are
+usually too long for the serial console, as explained in step 5.
 
 ## 7. Optional: the control portal
 
@@ -145,6 +147,7 @@ refuses unsigned config updates. Use the portal's **serial** push instead:
    to give the backend access to USB serial devices.
 2. Restart the portal.
 3. On the **Deploy** page, choose the serial target and push your configuration.
+   This only works for configs that fit the 255-character console limit (step 5).
 
 ## Where to go next
 

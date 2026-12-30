@@ -927,7 +927,7 @@ Subscribe the gateway's OTA config module to your broker. It listens on the topi
 
 | Field | Required | Description |
 |-------|----------|-------------|
-| `version` | yes | Monotonically increasing integer. Must be **strictly greater** than the previously accepted version (replay protection). The stored version counter persists across reboots in NVS |
+| `version` | yes | Monotonically increasing integer. Must be **strictly greater** than the previously accepted version. It is **not** covered by the HMAC. The stored version counter persists across reboots in NVS |
 | `json` | yes | The complete config object (the same structure as §1) |
 | `hmac` | yes | 64-char hex string (32 bytes). HMAC-SHA256 of the `json` field using ATECC608B slot 1. **Mandatory** — config OTA is disabled if ATECC is unavailable |
 
@@ -938,14 +938,14 @@ The gateway replies on topic `config/ack`:
 { "version": 42, "status": "version_rejected", "stored_version": 42 }
 ```
 
-> **Replay protection:** If `version <= stored_version`, the update is rejected with `"version_rejected"` even if HMAC is valid. On a fresh device the stored version defaults to 0, so the first update must use `version >= 1`.
+> **Version check:** If `version <= stored_version`, the update is rejected with `"version_rejected"` even if HMAC is valid. On a fresh device the stored version defaults to 0, so the first update must use `version >= 1`. This is not replay protection: the version is not signed, so an old signed config can be resent with a higher version.
 
 Config is applied **atomically** — the pipeline router hot-reloads without rebooting.
 
 ### Via the serial CLI
 
 Use the `status` command to inspect the current state, or the `dlq` command to see rejected messages.
-Direct NVS writes from the CLI are not yet exposed — use the MQTT path for config pushes.
+Use `config set <json>` for small configs: the whole command must fit in 255 characters. For larger ones, use the MQTT path.
 
 ### Via `idf.py`
 

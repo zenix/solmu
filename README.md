@@ -8,11 +8,13 @@ encryption.
 
 *Solmu* is Finnish for "knot", the point where lines meet.
 
-> **Reference design, best-effort maintenance.**
-> SOLMU is a spare-time project published so that others can learn from it and
-> build on it. It comes with no support and no SLA. The maintainer spends about
-> an hour a week on it. Issues and pull requests are welcome, but please read
-> [CONTRIBUTING.md](CONTRIBUTING.md) first.
+> [!WARNING]
+> **Parked and unmaintained. Do not deploy.** SOLMU is published as a reference
+> to read and learn from. It has **known, unfixed security problems**: signed
+> config and model updates can be replayed, and the portal uses a Next.js
+> version with critical vulnerabilities. Firmware updates over MQTT do not work
+> in the shipped builds. Read [STATUS.md](STATUS.md) first. There is no
+> support, and issues and pull requests may go unanswered.
 
 > [!CAUTION]
 > **The portal (control UI) has no authentication.** Anyone who can reach it
@@ -53,8 +55,8 @@ encryption.
 - **The memory budget is static.** The message pool has a fixed size and
   applies back-pressure. The pipeline path does not allocate from the heap.
 - **Security uses the secure element when one is fitted.** With an ATECC608B,
-  config and model updates are HMAC-authenticated, firmware updates are
-  ECDSA-verified, and credentials are encrypted with keys that never leave the
+  config and model updates are HMAC-authenticated (but
+  [replayable](SECURITY.md#known-limitations)), firmware updates are ECDSA-verified, and credentials are encrypted with keys that never leave the
   chip. Without it, a clearly labelled *insecure development mode* lets you try
   everything on a stock DevKit.
 
@@ -82,9 +84,9 @@ Then go further:
 
 | | |
 |---|---|
-| Version | 0.1.0, the first public release |
+| Version | 0.1.0, never released. Parked, see [STATUS.md](STATUS.md) |
 | Firmware | Runs on the SOLMU rev A board and on stock ESP32-C6 DevKits (dev mode). ESP-IDF v5.5.3 |
-| Tests | 80+ hardware-in-the-loop system tests and on-device unit tests. They run on the maintainer's bench before each release, not in CI |
+| Tests | 80+ hardware-in-the-loop system tests and on-device unit tests. They need a bench setup and do not run in CI |
 | Hardware | Rev A has been built and runs the firmware. See [ERRATA](hardware/rev-a/ERRATA.md) |
 
 ## License
