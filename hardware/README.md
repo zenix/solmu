@@ -111,12 +111,11 @@ models to be used in a design without putting the design under CC BY-SA.
 
 The AP2112 and ESP32-C6 module symbols and footprints belong to their
 respective owners. They are included only as part of this board design, and
-this repository gives no permission to extract or reuse them. Ultra Librarian's
-terms do not clearly allow publishing them in an open design. Get your own copy
+this repository gives no permission to extract or reuse them. Get your own copy
 from the original source, or replace them with equivalents, for example from
-the KiCad or
-[Espressif](https://github.com/espressif/kicad-libraries) libraries. If you own
-rights in these models and object to their inclusion, please open an issue.
+the KiCad or [Espressif](https://github.com/espressif/kicad-libraries)
+libraries. If you own rights in these models and object to their inclusion,
+please open an issue.
 
 ### Datasheets
 
