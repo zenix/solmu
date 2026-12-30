@@ -31,8 +31,10 @@ correct. Neither source repo had newer commits on 2026-12-30.
 - `pip-audit` finds nothing in the backend requirements.
 - The zipped Gerbers match the individual files.
 
-Not checked: anything on hardware, the portal browser tests, and the GitHub
-workflows, which have never run.
+The `hygiene` workflow (secret scan and license check) passes on GitHub.
+
+Not checked: anything on hardware, the portal browser tests, and the other
+GitHub workflows.
 
 ## Known problems
 
@@ -85,4 +87,3 @@ corrected to match on 2026-12-30; the code was not changed.
 - The AP2112 and ESP32-C6 module part models embedded in the KiCad files are
   believed to be from Ultra Librarian. Its terms do not clearly allow publishing
   them in an open design. See `hardware/README.md`.
-- Whether the commit email should be public.
