@@ -97,7 +97,7 @@ footprints for these four parts, which came from third-party libraries:
 
 - BQ25185DLHR and MAX17048G+T10: from SnapEDA (SnapMagic Search), CC BY-SA 4.0
   with Design Exception 1.0
-- AP2112R5-3.3 and ESP32-C6-WROOM-1U-N8: believed to be from Ultra Librarian;
+- AP2112R5-3.3 and ESP32-C6-WROOM-1U-N8: from Ultra Librarian;
   proprietary, not covered by this repository's licenses
 
 Those models remain under their providers' terms. See `hardware/README.md`.

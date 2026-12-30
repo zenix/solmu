@@ -29,7 +29,7 @@ SPDX-License-Identifier = "CC-BY-4.0"
 # The schematic and PCB embed symbols/footprints for BQ25185DLHR, MAX17048G+T10,
 # AP2112R5-3.3 and ESP32-C6-WROOM-1U-N8 obtained from third-party libraries.
 # The first two are from SnapEDA (CC BY-SA 4.0 with Design Exception 1.0); the
-# other two are believed to be from Ultra Librarian (proprietary). Those
+# other two are from Ultra Librarian (proprietary). Those
 # models remain under their providers' terms and are not relicensed here; see hardware/README.md.
 # ---------------------------------------------------------------------------
 [[annotations]]

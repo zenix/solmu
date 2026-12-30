@@ -102,8 +102,8 @@ example with "Update symbols/footprints from library":
 |---|---|---|---|
 | TI BQ25185DLHR | `BQ25185DLHR` | [SnapEDA / SnapMagic Search](https://www.snapeda.com/parts/BQ25185DLHR/Texas+Instruments/view-part/) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) with Design Exception 1.0 |
 | Analog Devices MAX17048G+T10 | `MAX17048G_T10` | [SnapEDA / SnapMagic Search](https://www.snapeda.com/parts/MAX17048G+T10/Analog+Devices/view-part/) | CC BY-SA 4.0 with Design Exception 1.0 |
-| Diodes Inc. AP2112R5-3.3TRG1 | `2026-03-16_18-44-58` (imported) | [Ultra Librarian](https://www.ultralibrarian.com/legal) (believed, from the naming) | Proprietary, Ultra Librarian terms |
-| Espressif ESP32-C6-WROOM-1U-N8 | `ESP32-C6-WROOM-1U-N8` | [Ultra Librarian](https://www.ultralibrarian.com/legal) (believed, from the naming) | Proprietary, Ultra Librarian terms |
+| Diodes Inc. AP2112R5-3.3TRG1 | `2026-03-16_18-44-58` (imported) | [Ultra Librarian](https://www.ultralibrarian.com/legal) | Proprietary, Ultra Librarian terms |
+| Espressif ESP32-C6-WROOM-1U-N8 | `ESP32-C6-WROOM-1U-N8` | [Ultra Librarian](https://www.ultralibrarian.com/legal) | Proprietary, Ultra Librarian terms |
 
 These embedded models remain under their providers' terms and are not
 relicensed under CERN-OHL-P-2.0. The SnapEDA design exception allows its
