@@ -142,8 +142,8 @@ Get them from the manufacturers:
 
 ## Revision names
 
-The PCB file's title block says revision "1.0" and the schematic says
-"PROTOTYPE". Both mean rev A.
+The schematic, the PCB file and the board's silkscreen say "PROTOTYPE". The
+Gerber job file says revision "1.0". Both mean rev A.
 
 ## Using it with the firmware
 

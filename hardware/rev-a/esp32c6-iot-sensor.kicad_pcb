@@ -10,7 +10,7 @@
 	(title_block
 		(title "ESP32-C6 IoT Sensor Node")
 		(date "2026-03-08")
-		(rev "1.0")
+		(rev "PROTOTYPE")
 		(company "IoT Sensor Project")
 		(comment 1 "41 x 58.6mm |  4-layer")
 		(comment 2 "JLCPCB compatible | 0.15mm min trace | 0.3mm min via drill")
