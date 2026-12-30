@@ -8,7 +8,7 @@
 		(title "SOLMU Securte IoT Gateway")
 		(date "2026-03-09")
 		(rev "PROTOYPE")
-		(comment 1 "Wi-Fi 6 + BLE 5 | USB-C + LiPo | EU CE/RED")
+		(comment 1 "Wi-Fi 6 + BLE 5 | USB-C + LiPo ")
 		(comment 2 "ESP32-C6-WROOM-1U-N8 | 30x40mm")
 	)
 	(lib_symbols

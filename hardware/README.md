@@ -52,7 +52,9 @@ USB-C (J3) ─► FB1 ─► VBUS ─► BQ25185 ─┬─ SYS ─► VSYS ─�
 | `esp32c6-iot-sensor.step` | 3D model of the assembled board |
 | `schematic.pdf` | Schematic, exported with `kicad-cli` |
 
-The KiCad files are published exactly as they were used to design the board.
+The KiCad files are published as they were used to design the board, except
+that an incorrect "EU CE/RED" note was removed from the schematic title block.
+The circuit is unchanged.
 
 ### Gerbers vs. PCB file
 
