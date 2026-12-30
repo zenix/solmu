@@ -4,12 +4,6 @@ Known problems with the rev A board as built. Each entry gives the problem,
 the symptom, the workaround (a bodge or a firmware mitigation) and the planned
 fix for a later revision.
 
-<!--
-  DRAFT. The entries below are inferred from firmware changes made after
-  bring-up. The maintainer must confirm, correct or complete each one before
-  release, and add any hardware bodges, ideally with a photo in images/.
--->
-
 ## E1: Brownout resets during Wi-Fi transmit (R7 sets the input limit too low)
 
 - **Problem:** R7 (18 kΩ on the BQ25185 ILIM/VSET pin) limits the USB input
@@ -64,5 +58,3 @@ board, so built boards are not affected.
   at FB1.
 - **Planned fix:** the connection is already added in `esp32c6-iot-sensor.kicad_pcb`
   (2026-04-19). It is not yet fabricated or tested.
-
-<!-- Add further entries (E5, …) for any bodge wires, value changes or DNP parts. -->
